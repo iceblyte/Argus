@@ -322,6 +322,7 @@ dependencies = [
  "argus-view-logic",
  "base64 0.23.1",
  "embed-resource",
+ "flate2",
  "futures-util",
  "gpui-kit",
  "gpui-pre",

@@ -33,7 +33,7 @@
   },
   "update": {
     "title": "Güncel kalın",
-    "body": "Argus yeni sürümleri GitHub Releases'ten alır. Yükleyiciler imza denetiminden geçmek zorundadır ve onay olmadan hiçbir şey yüklenmez.",
+    "body": "Argus taşınabilir güncellemeleri portable-releases üzerinden alır. Arşivin SHA-256 değeri doğrulanır ve onay olmadan yükleme yapılmaz.",
     "checkHint": "Başlangıçtan yaklaşık bir dakika sonra, ardından günde bir kez.",
     "notifyHint": "Argus gizli veya etkin değilken Windows bildirimlerini kullanır.",
     "betaHint": "Beta, ön sürümleri de alır: yeni özellikler daha erken gelir ancak daha az kararlı olabilir.",

@@ -1,5 +1,7 @@
 //! Signed update transport: the manifest, the download and the check of its
-//! signatures. Application lifecycle and installation stay in updater.rs.
+//! signatures. Kept for the upstream release verification CLI
+//! (`--argus-verify-update`); this fork's updater does not download installers.
+#![allow(dead_code)]
 use crate::update_signature::{Signatures, TrustedKeys, verify_update};
 use argus_update_signature::{Arch, Artifact};
 use futures_util::{Stream, StreamExt};

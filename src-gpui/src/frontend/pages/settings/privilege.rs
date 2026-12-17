@@ -378,15 +378,26 @@ impl Desktop {
         if self.overlay.busy.contains("privilege") {
             return;
         }
+        let portable_warning = self
+            .portable()
+            .then(|| format!("\n\n{}", label("settings.portableWarning.body")));
         let (title, body, confirm) = match action {
             argus_service::ManageServiceAction::Install => (
                 label("settings.privilege.install.title"),
-                label("settings.privilege.install.body"),
+                format!(
+                    "{}{}",
+                    label("settings.privilege.install.body"),
+                    portable_warning.as_deref().unwrap_or("")
+                ),
                 "settings.privilege.install.action",
             ),
             argus_service::ManageServiceAction::Repair => (
                 label("settings.privilege.repair.title"),
-                label("settings.privilege.repair.body"),
+                format!(
+                    "{}{}",
+                    label("settings.privilege.repair.body"),
+                    portable_warning.as_deref().unwrap_or("")
+                ),
                 "settings.privilege.repair.confirm",
             ),
             argus_service::ManageServiceAction::Uninstall => (
@@ -401,7 +412,23 @@ impl Desktop {
             ),
             argus_service::ManageServiceAction::Update
             | argus_service::ManageServiceAction::Start => {
-                self.service_action(action, window, cx);
+                if let Some(warning) = portable_warning {
+                    let run =
+                        move |this: &mut Desktop, window: &mut Window, cx: &mut Context<Desktop>| {
+                            this.service_action(action, window, cx)
+                        };
+                    self.ask(
+                        label("settings.portableWarning.title"),
+                        warning.trim_start().to_owned(),
+                        label("settings.portableWarning.confirm"),
+                        false,
+                        run,
+                        window,
+                        cx,
+                    );
+                } else {
+                    self.service_action(action, window, cx);
+                }
                 return;
             }
         };
@@ -705,6 +732,34 @@ impl Desktop {
         if self.overlay.busy.contains("sensors") {
             return;
         }
+        if enabled && self.portable() && !replace {
+            let run = move |this: &mut Desktop, window: &mut Window, cx: &mut Context<Desktop>| {
+                this.request_sensors_now(enabled, replace, window, cx);
+            };
+            self.ask(
+                label("settings.portableWarning.title"),
+                label("settings.portableWarning.body"),
+                label("settings.portableWarning.confirm"),
+                false,
+                run,
+                window,
+                cx,
+            );
+            return;
+        }
+        self.request_sensors_now(enabled, replace, window, cx);
+    }
+
+    fn request_sensors_now(
+        &mut self,
+        enabled: bool,
+        replace: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if self.overlay.busy.contains("sensors") {
+            return;
+        }
         let command = crate::app_command::AppCommand::SetKernelSensors { enabled, replace };
         if self.options.fixture.is_some() {
             self.request(
@@ -889,9 +944,18 @@ impl Desktop {
             this.task_manager_action(action, window, cx)
         };
         if enable {
+            let body = if self.portable() {
+                format!(
+                    "{}\n\n{}",
+                    label("settings.taskManager.confirm.body"),
+                    label("settings.portableWarning.body")
+                )
+            } else {
+                label("settings.taskManager.confirm.body")
+            };
             self.ask(
                 label("settings.taskManager.confirm.title"),
-                label("settings.taskManager.confirm.body"),
+                body,
                 label("settings.taskManager.enable"),
                 false,
                 run,
@@ -1085,6 +1149,35 @@ impl Desktop {
     /// Turns the administrator start on or off, or repairs it. Outside the
     /// onboarding the host restarts Argus at once with the new permissions.
     fn set_administrator(
+        &mut self,
+        enabled: bool,
+        repair: bool,
+        onboarding: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if self.overlay.busy.contains("administrator") || self.options.fixture.is_some() {
+            return;
+        }
+        if enabled && self.portable() {
+            let run = move |this: &mut Desktop, window: &mut Window, cx: &mut Context<Desktop>| {
+                this.set_administrator_now(enabled, repair, onboarding, window, cx);
+            };
+            self.ask(
+                label("settings.portableWarning.title"),
+                label("settings.portableWarning.body"),
+                label("settings.portableWarning.confirm"),
+                false,
+                run,
+                window,
+                cx,
+            );
+            return;
+        }
+        self.set_administrator_now(enabled, repair, onboarding, window, cx);
+    }
+
+    fn set_administrator_now(
         &mut self,
         enabled: bool,
         repair: bool,

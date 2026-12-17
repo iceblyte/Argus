@@ -104,7 +104,7 @@
   },
   "portable": {
     "title": "Bu, taşınabilir sürüm",
-    "body": "Taşınabilir sürümde uygulama içi güncelleme, Başlat menüsü kısayolu ve kaldırma girdisi yoktur; hizmet de otomatik güncellenmez. Günlük kullanım için yüklü sürüm önerilir (ayarlar ve geçmiş korunur).",
+    "body": "Taşınabilir sürüm verilerini programın yanındaki data klasöründe tutar. Taşınabilir klasörde Başlat menüsü kısayolu yoktur; ayrıcalıklı hizmet, yönetici olarak çalışma ve Görev Yöneticisi değiştirme varsayılan olarak kapalıdır ve önerilmez, elle etkinleştirmek program klasörü dışında kalıcı dosyalar bırakır. Scoop ile kurun ve scoop update argus ile güncelleyin.",
     "website": "Web sitesinden indir",
     "github": "GitHub'dan indir"
   },

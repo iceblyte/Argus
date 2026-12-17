@@ -28,10 +28,20 @@ pub struct Package {
 #[derive(Clone)]
 pub struct Paths {
     id: String,
+    distribution: argus_app::distribution::Distribution,
 }
 impl Paths {
     pub(crate) fn new(identifier: String) -> Self {
-        Self { id: identifier }
+        Self::with_distribution(identifier, argus_app::distribution::Distribution::current())
+    }
+    fn with_distribution(
+        identifier: String,
+        distribution: argus_app::distribution::Distribution,
+    ) -> Self {
+        Self {
+            id: identifier,
+            distribution,
+        }
     }
 }
 /// Test identities may keep their folders below a root of their own, so that a
@@ -59,11 +69,21 @@ impl Paths {
         )
         .join(&self.id))
     }
+    /// A portable or Scoop copy keeps all its persistent data in `<folder>\data`.
+    fn portable_root(&self) -> Option<&std::path::Path> {
+        self.distribution.portable_data_dir()
+    }
     pub fn app_config_dir(&self) -> Result<PathBuf> {
-        self.directory("APPDATA")
+        match self.portable_root() {
+            Some(root) => Ok(root.to_path_buf()),
+            None => self.directory("APPDATA"),
+        }
     }
     pub fn app_local_data_dir(&self) -> Result<PathBuf> {
-        self.directory("LOCALAPPDATA")
+        match self.portable_root() {
+            Some(root) => Ok(root.to_path_buf()),
+            None => self.directory("LOCALAPPDATA"),
+        }
     }
     pub fn app_log_dir(&self) -> Result<PathBuf> {
         Ok(self.app_local_data_dir()?.join("logs"))
@@ -458,12 +478,14 @@ mod tests {
 
     #[test]
     fn only_test_identities_follow_the_test_data_root() {
-        let test = Paths {
-            id: "dev.argus.taskmanager.test.shots".into(),
-        };
-        let real = Paths {
-            id: "dev.argus.taskmanager".into(),
-        };
+        let test = Paths::with_distribution(
+            "dev.argus.taskmanager.test.shots".into(),
+            argus_app::distribution::Distribution::Installed,
+        );
+        let real = Paths::with_distribution(
+            "dev.argus.taskmanager".into(),
+            argus_app::distribution::Distribution::Installed,
+        );
         assert_eq!(
             test.directory_in("APPDATA", lookup(Some(r"D:\work\target\test-profiles")))
                 .unwrap(),
@@ -481,5 +503,28 @@ mod tests {
             );
         }
         assert!(test.directory_in("LOCALAPPDATA", lookup(None)).is_err());
+    }
+
+    #[test]
+    fn portable_copies_keep_every_data_directory_beside_the_executable() {
+        let portable = Paths::with_distribution(
+            "dev.argus.taskmanager".into(),
+            argus_app::distribution::Distribution::Portable {
+                data_dir: PathBuf::from(r"D:\Apps\Argus\data"),
+                scoop: false,
+            },
+        );
+        assert_eq!(
+            portable.app_config_dir().unwrap(),
+            PathBuf::from(r"D:\Apps\Argus\data")
+        );
+        assert_eq!(
+            portable.app_local_data_dir().unwrap(),
+            PathBuf::from(r"D:\Apps\Argus\data")
+        );
+        assert_eq!(
+            portable.app_log_dir().unwrap(),
+            PathBuf::from(r"D:\Apps\Argus\data\logs")
+        );
     }
 }

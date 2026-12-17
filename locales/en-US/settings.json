@@ -507,17 +507,17 @@
       "downloading": "Downloading {version}",
       "downloadingPercent": "Downloading {version} · {percent}%",
       "ready": "Argus {version} is ready",
-      "installing": "Starting the installer for {version}…",
+      "installing": "Applying the update for {version}…",
       "error": "Update failed"
     },
     "current": "Current version {version} · {build}",
     "detail": {
-      "ready": "Installing requires administrator permission. Argus exits during the installation and restarts when it's done.",
+      "ready": "Argus exits while the program files are replaced, then restarts automatically; data and settings are kept.",
       "downloaded": "Downloaded {received} from {source}.",
       "downloadedOf": "Downloaded {received} of {total} from {source}.",
       "checked": "Last checked: {time}.",
       "checkedFrom": "Last checked: {time}, from {source}.",
-      "source": "Updates come from GitHub Releases or the official Argus mirror. Argus verifies the installer signature before installation."
+      "source": "Updates come from iceblyte/portable-releases on GitHub; SHA-256 is verified before installation."
     },
     "restart": "Restart and update",
     "download": "Download",
@@ -539,14 +539,14 @@
     },
     "route": {
       "label": "Download source",
-      "desc": "GitHub proxies are run by third parties and can see this PC's IP address and the files it downloads. Installers must pass signature and version checks.",
-      "auto": "Automatic (GitHub, official mirror, then proxies)",
+      "desc": "GitHub proxies are run by third parties and can see this PC's IP address and the files it downloads. Updates must pass SHA-256 verification.",
+      "auto": "Automatic (GitHub, then proxies)",
       "direct": "GitHub only",
       "proxy": "GitHub proxy only"
     },
     "proxy": {
       "label": "GitHub proxy",
-      "fallback": "If GitHub and the official mirror are unavailable, Argus tries this proxy, then the other built-in proxies.",
+      "fallback": "If GitHub is unavailable, Argus tries this proxy, then the other built-in proxies.",
       "only": "All update requests go through this proxy.",
       "custom": "Custom…"
     },
@@ -787,5 +787,10 @@
   },
   "confirmEnd": {
     "title": "Confirm before ending a task"
+  },
+  "portableWarning": {
+    "title": "System files outside the portable folder",
+    "body": "This feature leaves persistent files outside the program folder; deleting the portable folder will not remove them. Continue?",
+    "confirm": "Continue"
   }
 }

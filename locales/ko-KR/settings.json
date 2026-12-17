@@ -486,17 +486,17 @@
       "downloading": "{version} 다운로드 중",
       "downloadingPercent": "{version} 다운로드 중 · {percent}%",
       "ready": "Argus {version} 설치 준비 완료",
-      "installing": "{version} 설치 프로그램 시작 중…",
+      "installing": "{version} 업데이트를 적용하는 중…",
       "error": "업데이트 실패"
     },
     "current": "현재 버전 {version} · {build}",
     "detail": {
-      "ready": "설치하려면 관리자 권한이 필요합니다. 설치 중에는 Argus가 종료되며, 설치가 끝나면 다시 시작합니다.",
+      "ready": "업데이트 중 Argus가 종료되어 프로그램 파일을 교체하고 완료 후 자동으로 다시 시작합니다. 데이터와 설정은 유지됩니다.",
       "downloaded": "다운로드 완료: {received} · 출처: {source}",
       "downloadedOf": "다운로드: {received} / {total} · 출처: {source}",
       "checked": "마지막 확인: {time}",
       "checkedFrom": "마지막 확인: {time} · 출처: {source}",
-      "source": "업데이트는 GitHub 릴리스 또는 Argus 공식 미러에서 제공됩니다. 설치하기 전에 설치 프로그램의 서명을 확인합니다."
+      "source": "업데이트는 GitHub의 iceblyte/portable-releases에서 제공되며 설치 전에 SHA-256을 확인합니다."
     },
     "restart": "다시 시작하고 업데이트",
     "download": "다운로드",
@@ -518,14 +518,14 @@
     },
     "route": {
       "label": "다운로드 경로",
-      "desc": "GitHub 프록시는 제3자가 운영하며, 이 PC의 IP 주소와 다운로드한 파일을 확인할 수 있습니다. 설치 프로그램은 서명과 버전 검사를 통과해야 합니다.",
-      "auto": "자동(GitHub → 공식 미러 → 프록시)",
+      "desc": "GitHub 프록시는 제3자가 운영하며 이 PC의 IP 주소와 다운로드한 파일을 볼 수 있습니다. 업데이트는 SHA-256 검증을 통과해야 합니다.",
+      "auto": "자동(GitHub, 프록시)",
       "direct": "GitHub만 사용",
       "proxy": "GitHub 프록시만 사용"
     },
     "proxy": {
       "label": "GitHub 프록시",
-      "fallback": "GitHub와 공식 미러에 모두 연결할 수 없으면 이 프록시를 먼저 시도하고, 그다음 다른 기본 제공 프록시를 시도합니다.",
+      "fallback": "GitHub에 연결할 수 없으면 이 프록시와 다른 내장 프록시를 차례로 시도합니다.",
       "only": "모든 업데이트 요청은 이 프록시를 거칩니다.",
       "custom": "사용자 지정…"
     },
@@ -763,5 +763,10 @@
   },
   "confirmEnd": {
     "title": "작업 끝내기 전에 확인"
+  },
+  "portableWarning": {
+    "title": "프로그램 폴더 밖에 시스템 데이터를 기록합니다",
+    "body": "이 기능은 프로그램 폴더 밖에 영구적인 흔적을 남기며, 포터블 폴더를 삭제해도 지워지지 않습니다. 계속하시겠습니까?",
+    "confirm": "계속"
   }
 }

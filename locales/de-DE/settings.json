@@ -507,17 +507,17 @@
       "downloading": "{version} wird heruntergeladen",
       "downloadingPercent": "Herunterladen von {version} · {percent} %",
       "ready": "Argus {version} ist bereit",
-      "installing": "Installationsprogramm für {version} wird gestartet…",
+      "installing": "Update für {version} wird angewendet…",
       "error": "Aktualisierung fehlgeschlagen"
     },
     "current": "Aktuelle Version {version} · {build}",
     "detail": {
-      "ready": "Für die Installation ist eine Administratorberechtigung erforderlich. Argus wird währenddessen beendet und danach neu gestartet.",
+      "ready": "Argus beendet sich, während die Programmdateien ersetzt werden, und startet danach automatisch neu; Daten und Einstellungen bleiben erhalten.",
       "downloaded": "{received} von {source} heruntergeladen.",
       "downloadedOf": "{received} von {total} von {source} heruntergeladen.",
       "checked": "Zuletzt überprüft: {time}.",
       "checkedFrom": "Zuletzt überprüft: {time}, von {source}.",
-      "source": "Updates kommen von GitHub-Releases oder dem offiziellen Argus-Spiegel. Argus überprüft die Signatur des Installationsprogramms vor der Installation."
+      "source": "Updates stammen von iceblyte/portable-releases auf GitHub; die SHA-256 wird vor der Installation geprüft."
     },
     "restart": "Neu starten und aktualisieren",
     "download": "Herunterladen",
@@ -539,14 +539,14 @@
     },
     "route": {
       "label": "Downloadquelle",
-      "desc": "GitHub-Proxys werden von Dritten betrieben. Sie können die IP-Adresse dieses PCs und die heruntergeladenen Dateien sehen. Installationspakete müssen die Signatur- und Versionsprüfung bestehen.",
-      "auto": "Automatisch (GitHub, offizieller Spiegel, dann Proxys)",
+      "desc": "GitHub-Proxys werden von Dritten betrieben und können die IP-Adresse dieses PCs und die geladenen Dateien sehen. Updates müssen die SHA-256-Prüfung bestehen.",
+      "auto": "Automatisch (GitHub, dann Proxys)",
       "direct": "Nur GitHub",
       "proxy": "Nur über GitHub-Proxy"
     },
     "proxy": {
       "label": "GitHub-Proxy",
-      "fallback": "Wenn GitHub und der offizielle Spiegel nicht verfügbar sind, versucht Argus diesen Proxy und dann die anderen integrierten Proxys.",
+      "fallback": "Ist GitHub nicht erreichbar, versucht Argus diesen Proxy und danach die anderen eingebauten Proxys.",
       "only": "Alle Update-Anfragen laufen über diesen Proxy.",
       "custom": "Benutzerdefiniert…"
     },
@@ -787,5 +787,10 @@
   },
   "confirmEnd": {
     "title": "Vor dem Beenden eines Tasks bestätigen"
+  },
+  "portableWarning": {
+    "title": "Systemdaten außerhalb des Programmordners",
+    "body": "Diese Funktion hinterlässt dauerhafte Daten außerhalb des Programmordners. Das Löschen des portablen Ordners entfernt sie nicht. Fortfahren?",
+    "confirm": "Fortfahren"
   }
 }

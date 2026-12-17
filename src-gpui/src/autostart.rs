@@ -1,22 +1,24 @@
-//! The sign-in entry (`Run` value named after the product). Enabling it
-//! writes the running executable. Run by the task manager replacement,
-//! that is an interface copy in the privileged service's folder: it never gets
-//! updates, and the next enable or restore of the replacement deletes it. So a
-//! copy names the installed argus.exe instead.
+//! The sign-in entry of a portable or Scoop copy: a shortcut named after the
+//! product in the current account's Startup folder, pointing at the running
+//! executable with `--hidden`. Nothing is written to the registry.
+//!
+//! The installed Argus written by the upstream installer used a `Run` value.
+//! This fork keeps the read-only lookup of that installation for callers that
+//! need the installed image path, but never writes or removes registry values.
 
 use std::path::{Path, PathBuf};
 
-use argus_core::{os_message, tr};
-use windows::Win32::Foundation::WIN32_ERROR;
-use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_SET_VALUE, REG_BINARY, REG_SZ, RRF_RT_REG_SZ,
-    RegCloseKey, RegGetValueW, RegOpenKeyExW, RegSetKeyValueW, RegSetValueExW,
+use argus_core::os_message;
+use windows::Win32::System::Com::{
+    CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoTaskMemFree,
+    IPersistFile,
 };
-use windows::core::{PCWSTR, w};
+use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ, RegGetValueW};
+use windows::Win32::UI::Shell::{
+    FOLDERID_Startup, IShellLinkW, KF_FLAG_DEFAULT, SHGetKnownFolderPath, ShellLink,
+};
+use windows::core::{Interface, PCWSTR};
 
-const RUN: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Run");
-const APPROVED: PCWSTR =
-    w!(r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run");
 /// The entry starts Argus in the tray.
 const ARGS: &str = "--hidden";
 
@@ -24,13 +26,23 @@ fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain(Some(0)).collect()
 }
 
-fn read(root: HKEY, key: PCWSTR, name: &str) -> Option<String> {
+#[cfg(test)]
+fn from_wide(buf: &[u16]) -> String {
+    let end = buf.iter().position(|c| *c == 0).unwrap_or(buf.len());
+    String::from_utf16_lossy(&buf[..end])
+}
+
+fn read_registry(
+    root: windows::Win32::System::Registry::HKEY,
+    key: &[u16],
+    name: &str,
+) -> Option<String> {
     let name = wide(name);
     let mut size = 0u32;
     let query = |data: Option<*mut core::ffi::c_void>, size: &mut u32| unsafe {
         RegGetValueW(
             root,
-            key,
+            PCWSTR(key.as_ptr()),
             PCWSTR(name.as_ptr()),
             RRF_RT_REG_SZ,
             None,
@@ -47,37 +59,6 @@ fn read(root: HKEY, key: PCWSTR, name: &str) -> Option<String> {
     Some(String::from_utf16_lossy(&buf[..len]))
 }
 
-fn write(root: HKEY, key: PCWSTR, name: &str, value: &str) -> Result<(), WIN32_ERROR> {
-    let name = wide(name);
-    let data = wide(value);
-    let result = unsafe {
-        RegSetKeyValueW(
-            root,
-            key,
-            PCWSTR(name.as_ptr()),
-            REG_SZ.0,
-            Some(data.as_ptr().cast()),
-            (data.len() * 2) as u32,
-        )
-    };
-    if result.is_ok() { Ok(()) } else { Err(result) }
-}
-
-/// Marks the entry enabled in the Startup apps list.
-fn approve(name: &str) {
-    let mut key = HKEY::default();
-    if unsafe { RegOpenKeyExW(HKEY_CURRENT_USER, APPROVED, None, KEY_SET_VALUE, &mut key) }.is_ok()
-    {
-        let name = wide(name);
-        let mut enabled = [0u8; 12];
-        enabled[0] = 2;
-        unsafe {
-            let _ = RegSetValueExW(key, PCWSTR(name.as_ptr()), None, REG_BINARY, Some(&enabled));
-            let _ = RegCloseKey(key);
-        }
-    }
-}
-
 /// `argus-taskmgr-ui.exe`, as the replacement names its copy (Argus 0.5 and
 /// earlier: `argus-taskmgr-ui-<GUID>.exe`), or the name a replaced copy keeps.
 pub fn is_interface_copy(path: &Path) -> bool {
@@ -86,33 +67,15 @@ pub fn is_interface_copy(path: &Path) -> bool {
         .is_some_and(argus_service::taskmgr::is_interface_name)
 }
 
-/// The program and the arguments of a `Run` command (`"<exe>" [args]`).
-#[cfg(test)]
-fn split(command: &str) -> Option<(&str, &str)> {
-    let rest = command.trim_start().strip_prefix('"')?;
-    let end = rest.find('"')?;
-    Some((&rest[..end], rest[end + 1..].trim_start()))
-}
-
-fn command(program: &Path, args: &str) -> String {
-    let program = format!("\"{}\"", program.display());
-    if args.is_empty() {
-        program
-    } else {
-        format!("{program} {args}")
-    }
-}
-
-/// The argus.exe the installer put in place: per machine, so recorded under
-/// HKLM, which only administrators can change.
+/// The argus.exe the upstream installer put in place: per machine, so recorded
+/// under HKLM, which only administrators can read or change. Read-only.
 pub(crate) fn installed(product: &str) -> Option<PathBuf> {
     let key = wide(&format!(
         r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{product}"
     ));
-    let key = PCWSTR(key.as_ptr());
     let path = install_path(
-        &read(HKEY_LOCAL_MACHINE, key, "InstallLocation")?,
-        &read(HKEY_LOCAL_MACHINE, key, "MainBinaryName")?,
+        &read_registry(HKEY_LOCAL_MACHINE, &key, "InstallLocation")?,
+        &read_registry(HKEY_LOCAL_MACHINE, &key, "MainBinaryName")?,
     )?;
     path.is_file().then_some(path)
 }
@@ -128,93 +91,112 @@ fn install_path(location: &str, binary: &str) -> Option<PathBuf> {
     (!is_interface_copy(&path)).then_some(path)
 }
 
-pub fn running_as_copy() -> bool {
-    std::env::current_exe().is_ok_and(|exe| is_interface_copy(&exe))
+fn startup_folder() -> Option<PathBuf> {
+    let raw = unsafe { SHGetKnownFolderPath(&FOLDERID_Startup, KF_FLAG_DEFAULT, None) }.ok()?;
+    let path = unsafe { raw.to_string() }.ok();
+    unsafe { CoTaskMemFree(Some(raw.0.cast())) };
+    path.map(Into::into)
 }
 
-/// Turns the entry on from an interface copy: for the installed argus.exe,
-/// or not at all.
-pub fn enable_installed(product: &str) -> Result<(), String> {
-    let exe = installed(product).ok_or_else(|| tr!("host.autostartNotInstalled"))?;
-    enable_path(product, &exe)
-}
-pub fn enable_path(product: &str, exe: &Path) -> Result<(), String> {
-    write(HKEY_CURRENT_USER, RUN, product, &command(exe, ARGS)).map_err(os_text)?;
-    approve(product);
-    Ok(())
-}
-pub fn enable_admin(app: &crate::native_runtime::Host, path: &Path) -> Result<(), String> {
-    let args = format!(
-        "{} {ARGS}",
-        argus_service::admin::launcher_arguments(&app.config().identifier)
-    );
-    write(
-        HKEY_CURRENT_USER,
-        RUN,
-        &app.package_info().name,
-        &command(path, args.trim()),
-    )
-    .map_err(os_text)?;
-    approve(&app.package_info().name);
-    Ok(())
+fn shortcut_name(product: &str) -> String {
+    format!("{product}.lnk")
 }
 
-/// Retarget only an existing Argus entry, preserving StartupApproved state.
-pub fn follow_admin(app: &crate::native_runtime::Host, previous_source: Option<&Path>) {
-    let product = &app.package_info().name;
-    if read(HKEY_CURRENT_USER, RUN, product).is_none() {
-        return;
-    }
-    let target = argus_service::admin::launcher(&app.config().identifier)
-        .or_else(|| previous_source.map(Path::to_path_buf));
-    if let Some(path) = target {
-        let args = format!(
-            "{} {ARGS}",
-            argus_service::admin::launcher_arguments(&app.config().identifier)
-        );
-        if let Err(code) = write(
-            HKEY_CURRENT_USER,
-            RUN,
-            product,
-            &command(&path, args.trim()),
-        ) {
-            log::warn!("administrator startup Run entry: {}", code.0);
+fn shortcut_path_in(folder: &Path, product: &str) -> PathBuf {
+    folder.join(shortcut_name(product))
+}
+
+fn shortcut_path(product: &str) -> Option<PathBuf> {
+    Some(shortcut_path_in(&startup_folder()?, product))
+}
+
+/// Writes `Argus.lnk` in `folder`, starting `exe` with `args`.
+fn write_shortcut(folder: &Path, product: &str, exe: &Path, args: &str) -> Result<PathBuf, String> {
+    std::fs::create_dir_all(folder).map_err(|e| os_message::io_error(&e))?;
+    let path = shortcut_path_in(folder, product);
+    let parent = exe
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| exe.to_path_buf());
+    unsafe {
+        let initialized = CoInitializeEx(None, COINIT_MULTITHREADED);
+        if initialized.is_err() && initialized.0 as u32 != 0x8001_0106 {
+            return Err(os_message::hresult_text(initialized.0 as u32));
         }
+        let result = (|| -> windows::core::Result<()> {
+            let link: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER)?;
+            link.SetPath(PCWSTR(wide(&exe.to_string_lossy()).as_ptr()))?;
+            link.SetArguments(PCWSTR(wide(args).as_ptr()))?;
+            link.SetWorkingDirectory(PCWSTR(wide(&parent.to_string_lossy()).as_ptr()))?;
+            link.SetDescription(PCWSTR(wide(product).as_ptr()))?;
+            link.SetIconLocation(PCWSTR(wide(&exe.to_string_lossy()).as_ptr()), 0)?;
+            let file: IPersistFile = link.cast()?;
+            file.Save(PCWSTR(wide(&path.to_string_lossy()).as_ptr()), true)?;
+            Ok(())
+        })();
+        if initialized.is_ok() {
+            windows::Win32::System::Com::CoUninitialize();
+        }
+        result.map_err(com_error)?;
     }
+    Ok(path)
 }
 
+fn com_error(error: windows::core::Error) -> String {
+    os_message::hresult_text(error.code().0 as u32)
+}
+
+/// Whether the current account's Startup folder holds the shortcut.
 pub fn enabled(product: &str) -> bool {
-    read(HKEY_CURRENT_USER, RUN, product).is_some()
+    shortcut_path(product).is_some_and(|path| path.is_file())
 }
 
 pub fn enable_current(product: &str) -> Result<(), String> {
     let exe = std::env::current_exe().map_err(|e| os_message::io_error(&e))?;
-    write(HKEY_CURRENT_USER, RUN, product, &command(&exe, ARGS)).map_err(os_text)?;
-    approve(product);
-    Ok(())
+    let folder = startup_folder()
+        .ok_or_else(|| os_message::io_error(&std::io::Error::from_raw_os_error(2)))?;
+    write_shortcut(&folder, product, &exe, ARGS).map(|_| ())
 }
 
 pub fn disable(product: &str) -> Result<(), String> {
-    use windows::Win32::System::Registry::RegDeleteKeyValueW;
-    let name = wide(product);
-    let result = unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN, PCWSTR(name.as_ptr())) };
-    if result.is_ok() || result.0 == 2 {
-        Ok(())
-    } else {
-        Err(os_text(result))
+    let Some(path) = shortcut_path(product) else {
+        return Ok(());
+    };
+    match std::fs::remove_file(&path) {
+        Ok(()) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(os_message::io_error(&e)),
     }
 }
 
-/// A failed registry call as the interface shows it: Windows's words in the
-/// interface language where it has them, and the code.
-fn os_text(code: WIN32_ERROR) -> String {
-    os_message::io_error(&std::io::Error::from_raw_os_error(code.0 as i32))
+#[cfg(test)]
+fn read_shortcut(path: &Path) -> Option<(String, String)> {
+    use windows::Win32::System::Com::STGM_READ;
+    unsafe {
+        let initialized = CoInitializeEx(None, COINIT_MULTITHREADED);
+        let result = (|| -> Option<(String, String)> {
+            let link: IShellLinkW =
+                CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).ok()?;
+            let file: IPersistFile = link.cast().ok()?;
+            file.Load(PCWSTR(wide(&path.to_string_lossy()).as_ptr()), STGM_READ)
+                .ok()?;
+            let mut target = [0u16; 32768];
+            link.GetPath(&mut target, std::ptr::null_mut(), 0).ok()?;
+            let mut args = [0u16; 2048];
+            let _ = link.GetArguments(&mut args);
+            Some((from_wide(&target), from_wide(&args)))
+        })();
+        if initialized.is_ok() {
+            windows::Win32::System::Com::CoUninitialize();
+        }
+        result
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use windows::Win32::System::Registry::RegDeleteTreeW;
+    use std::fs;
 
     #[test]
     fn interface_copies_are_told_by_name() {
@@ -243,7 +225,6 @@ mod tests {
     #[test]
     fn the_installed_path_comes_from_the_uninstall_entry() {
         let installed = Some(PathBuf::from(r"C:\Program Files\Argus\argus.exe"));
-        // The installer writes the folder quoted.
         assert_eq!(
             install_path(r#""C:\Program Files\Argus""#, "argus.exe"),
             installed
@@ -272,56 +253,22 @@ mod tests {
     }
 
     #[test]
-    fn strings_round_trip_through_the_registry() {
-        // A scratch key of this test, never the Run key.
-        struct Scratch(Vec<u16>);
-        impl Drop for Scratch {
-            fn drop(&mut self) {
-                unsafe {
-                    let _ = RegDeleteTreeW(HKEY_CURRENT_USER, PCWSTR(self.0.as_ptr()));
-                }
-            }
-        }
-        let scratch = Scratch(wide(&format!(r"Software\ArgusTest-{}", std::process::id())));
-        let key = PCWSTR(scratch.0.as_ptr());
-        let long = "x".repeat(300);
-        for value in [
-            r#""C:\Program Files\Argus\argus.exe" --hidden"#,
-            "",
-            long.as_str(),
-        ] {
-            write(HKEY_CURRENT_USER, key, "Argus", value).unwrap();
-            assert_eq!(
-                read(HKEY_CURRENT_USER, key, "Argus").as_deref(),
-                Some(value)
-            );
-        }
-        assert_eq!(read(HKEY_CURRENT_USER, key, "Missing"), None);
-        drop(scratch);
-        let key = wide(&format!(r"Software\ArgusTest-{}", std::process::id()));
-        assert_eq!(read(HKEY_CURRENT_USER, PCWSTR(key.as_ptr()), "Argus"), None);
-    }
-
-    #[test]
-    fn run_commands_split_into_program_and_arguments() {
+    fn startup_shortcuts_round_trip_in_a_temporary_folder() {
+        let folder = std::env::temp_dir().join(format!("argus-startup-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&folder);
+        fs::create_dir_all(&folder).unwrap();
+        let exe = folder.join("Argus.exe");
+        fs::write(&exe, b"x").unwrap();
+        let path = write_shortcut(&folder, "Argus", &exe, ARGS).unwrap();
+        assert_eq!(path, folder.join("Argus.lnk"));
+        assert!(path.is_file());
+        let loaded = read_shortcut(&path).unwrap();
         assert_eq!(
-            split(r#""C:\Program Files\Argus\argus.exe" --hidden"#),
-            Some((r"C:\Program Files\Argus\argus.exe", "--hidden"))
+            loaded.0.to_ascii_lowercase(),
+            exe.to_string_lossy().to_ascii_lowercase()
         );
-        assert_eq!(
-            split(r#""C:\Argus\argus.exe""#),
-            Some((r"C:\Argus\argus.exe", ""))
-        );
-        assert_eq!(split(r"C:\Program Files\Argus\argus.exe --hidden"), None);
-        assert_eq!(split(r#""C:\unterminated --hidden"#), None);
-        assert_eq!(split("rundll32"), None);
-        assert_eq!(
-            command(Path::new(r"C:\Program Files\Argus\argus.exe"), "--hidden"),
-            r#""C:\Program Files\Argus\argus.exe" --hidden"#
-        );
-        assert_eq!(
-            command(Path::new(r"C:\Argus\argus.exe"), ""),
-            r#""C:\Argus\argus.exe""#
-        );
+        assert!(loaded.1.contains("--hidden"));
+        fs::remove_file(&path).unwrap();
+        fs::remove_dir_all(&folder).unwrap();
     }
 }

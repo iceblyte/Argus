@@ -105,7 +105,7 @@
   },
   "portable": {
     "title": "Esta é a versão portátil",
-    "body": "A versão portátil não tem atualizações no app, atalho no menu Iniciar nem entrada de desinstalação, e não atualiza o serviço automaticamente. Recomenda-se a versão instalada para uso diário (configurações e histórico são mantidos).",
+    "body": "Uma versão portátil guarda os dados na pasta data ao lado do programa. A pasta portátil não tem atalho no menu Iniciar; o serviço privilegiado, o modo administrador e a substituição do Gerenciador de Tarefas ficam desativados por padrão e não são sugeridos, e ativá-los deixa dados persistentes fora da pasta do programa. Instale pelo Scoop e atualize com scoop update argus.",
     "website": "Baixar pelo site",
     "github": "Baixar pelo GitHub"
   },

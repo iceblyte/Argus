@@ -80,6 +80,7 @@
     "proxyQuery": "O endereço de proxy não pode conter ? ou #",
     "addressInvalid": "Endereço de atualização inválido",
     "signatureFailed": "A atualização falhou na verificação de assinatura e foi descartada",
+    "checksumFailed": "O pacote de atualização falhou na verificação de checksum e foi descartado",
     "notFound": "Nenhuma informação de atualização encontrada",
     "timeout": "Tempo limite de conexão esgotado",
     "connectFailed": "Não foi possível conectar",

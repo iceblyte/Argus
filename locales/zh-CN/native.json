@@ -76,6 +76,7 @@
     "proxyQuery": "代理地址不能包含 ? 或 #",
     "addressInvalid": "更新地址无效",
     "signatureFailed": "更新包签名校验失败，已丢弃",
+    "checksumFailed": "更新包校验和校验失败，已丢弃",
     "notFound": "未找到更新信息",
     "timeout": "连接超时",
     "connectFailed": "无法连接",

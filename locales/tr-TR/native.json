@@ -79,6 +79,7 @@
     "proxyQuery": "Proxy adresi ? veya # içeremez",
     "addressInvalid": "Geçersiz güncelleme adresi",
     "signatureFailed": "Güncelleme imza doğrulamasından geçemedi ve atıldı",
+    "checksumFailed": "Güncelleme paketinin sağlama toplamı doğrulanamadı; paket atıldı",
     "notFound": "Güncelleme bilgisi bulunamadı",
     "timeout": "Bağlantı zaman aşımına uğradı",
     "connectFailed": "Bağlanılamadı",

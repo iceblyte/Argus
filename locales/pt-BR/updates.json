@@ -22,7 +22,7 @@
     "ready": "O Argus {version} está pronto",
     "available": "O Argus {version} está disponível",
     "downloading": "Baixando o Argus {version}",
-    "installing": "Iniciando o instalador",
+    "installing": "Aplicando a atualização",
     "installed": "Novidades do Argus {version}",
     "current": "Versão atual",
     "previous": "Antes da atualização",
@@ -30,7 +30,7 @@
     "stable": "Estável",
     "beta": "Beta",
     "released": "Lançado em {date}",
-    "verified": "Assinatura verificada",
+    "verified": "SHA-256 verificado",
     "source": "De {source}",
     "progress": "{received} de {total} baixados",
     "changes": {
@@ -43,8 +43,8 @@
     "earlier": "As notas de versões anteriores estão disponíveis no GitHub.",
     "empty": "Não há notas de versão para exibir aqui; consulte os lançamentos no GitHub.",
     "language": "Algumas dessas notas de versão estão disponíveis apenas em chinês.",
-    "hint": "A instalação requer permissão de administrador. O Argus será fechado brevemente e reaberto na mesma página ao término da instalação.",
-    "portable": "A versão portátil não é atualizada automaticamente. Baixe a nova versão na página de lançamentos.",
+    "hint": "O Argus fecha enquanto os arquivos do programa são substituídos e reabre na mesma página quando a atualização termina.",
+    "portable": "Esta instalação é gerenciada pelo Scoop. Execute scoop update argus em um terminal para atualizar.",
     "github": "Ver no GitHub",
     "install": "Reiniciar e atualizar",
     "starting": "Iniciando…",
@@ -59,7 +59,7 @@
     "confirm": "Atualizar serviço"
   },
   "notification": {
-    "ready": "A atualização foi baixada e sua assinatura foi verificada. Clique para ver as novidades e instalar.",
-    "available": "A versão portátil é atualizada baixando a nova versão na página de lançamentos. Clique para ver as novidades."
+    "ready": "A atualização foi baixada e verificada por SHA-256. Clique para ver as novidades e instalá-la.",
+    "available": "Há uma nova versão. Clique para ver as novidades; em instalações do Scoop execute scoop update argus."
   }
 }

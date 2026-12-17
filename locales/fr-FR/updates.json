@@ -22,7 +22,7 @@
     "ready": "Argus {version} est prêt",
     "available": "Argus {version} est disponible",
     "downloading": "Téléchargement d’Argus {version}",
-    "installing": "Démarrage du programme d’installation",
+    "installing": "Application de la mise à jour",
     "installed": "Nouveautés d’Argus {version}",
     "current": "Version actuelle",
     "previous": "Avant la mise à jour",
@@ -30,7 +30,7 @@
     "stable": "Stable",
     "beta": "Bêta",
     "released": "Sortie {date}",
-    "verified": "Signature vérifiée",
+    "verified": "SHA-256 vérifié",
     "source": "De {source}",
     "progress": "{received} de {total} téléchargé",
     "changes": {
@@ -43,8 +43,8 @@
     "earlier": "Les notes des versions antérieures se trouvent sur GitHub.",
     "empty": "Aucune note de version à afficher ici ; voir les versions sur GitHub.",
     "language": "Certaines de ces notes de version ne sont disponibles qu’en chinois.",
-    "hint": "L’installation nécessite l’autorisation de l’administrateur. Argus se ferme brièvement et rouvre sur la même page une fois l’installation terminée.",
-    "portable": "La version portable ne se met pas à jour automatiquement. Téléchargez la nouvelle version depuis la page de publication.",
+    "hint": "Argus se ferme pendant le remplacement des fichiers du programme et se rouvre sur la même page une fois la mise à jour terminée.",
+    "portable": "Cette installation est gérée par Scoop. Exécutez scoop update argus dans un terminal pour mettre à jour.",
     "github": "Voir sur GitHub",
     "install": "Redémarrer et mettre à jour",
     "starting": "Démarrage…",
@@ -59,7 +59,7 @@
     "confirm": "Mettre le service à jour"
   },
   "notification": {
-    "ready": "La mise à jour a été téléchargée et sa signature vérifiée. Cliquez pour voir les nouveautés et l’installer.",
-    "available": "La version portable se met à jour en téléchargeant la nouvelle version depuis la page de publication. Cliquez pour voir les nouveautés."
+    "ready": "La mise à jour a été téléchargée et vérifiée par SHA-256. Cliquez pour voir les nouveautés et l’installer.",
+    "available": "Une nouvelle version est disponible. Cliquez pour voir les nouveautés ; pour une installation Scoop, exécutez scoop update argus."
   }
 }

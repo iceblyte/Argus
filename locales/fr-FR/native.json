@@ -80,6 +80,7 @@
     "proxyQuery": "L’adresse du proxy ne doit contenir ni « ? » ni « # ».",
     "addressInvalid": "Adresse de mise à jour invalide",
     "signatureFailed": "La mise à jour a échoué dans la vérification de la signature et a été rejetée",
+    "checksumFailed": "La somme de contrôle du paquet de mise à jour n’a pas pu être vérifiée ; il a été supprimé",
     "notFound": "Aucune information de mise à jour trouvée",
     "timeout": "Délai de connexion expiré",
     "connectFailed": "Impossible de se connecter",

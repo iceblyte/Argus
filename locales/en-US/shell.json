@@ -104,7 +104,7 @@
   },
   "portable": {
     "title": "This is the portable version",
-    "body": "The portable build has no in-app updates, no Start menu shortcut or uninstall entry, and doesn't update the service automatically. The installed version is recommended for daily use (your settings and history are preserved).",
+    "body": "A portable build keeps its data in the data folder beside the program. The portable folder has no Start menu shortcut; the privileged service, administrator mode and Task Manager replacement are off by default and not suggested, and enabling them leaves persistent files outside the program folder. Install with Scoop and update with scoop update argus.",
     "website": "Download from the website",
     "github": "Download from GitHub"
   },

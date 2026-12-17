@@ -263,15 +263,10 @@ pub fn resume_hotkey(app: &Host) -> SettingsView {
 
 pub fn set_autostart(app: &Host, enabled: bool) -> Result<SettingsView, String> {
     let product = &app.package_info().name;
-    if !enabled {
-        autostart::disable(product)?;
-    } else if let Some(path) = argus_service::admin::launcher(&app.config().identifier) {
-        autostart::enable_admin(app, &path)?;
-    } else if autostart::running_as_copy() {
-        // Enabling as usual would name this copy of the task manager replacement.
-        autostart::enable_installed(product)?;
-    } else {
+    if enabled {
         autostart::enable_current(product)?;
+    } else {
+        autostart::disable(product)?;
     }
     Ok(settings_view(app))
 }

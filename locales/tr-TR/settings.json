@@ -507,17 +507,17 @@
       "downloading": "{version} indiriliyor",
       "downloadingPercent": "{version} indiriliyor · %{percent}",
       "ready": "Argus {version} hazır",
-      "installing": "{version} yükleyicisi başlatılıyor…",
+      "installing": "{version} güncellemesi uygulanıyor…",
       "error": "Güncelleme başarısız"
     },
     "current": "Geçerli sürüm {version} · {build}",
     "detail": {
-      "ready": "Yükleme için yönetici izni gerekir. Argus yükleme sırasında kapanır ve bittiğinde yeniden başlar.",
+      "ready": "Argus program dosyaları değiştirilirken kapanır ve tamamlandığında otomatik olarak yeniden başlar; veriler ve ayarlar korunur.",
       "downloaded": "{source} kaynağından {received} indirildi.",
       "downloadedOf": "{source} kaynağından {total} içinden {received} indirildi.",
       "checked": "Son denetim: {time}.",
       "checkedFrom": "Son denetim: {time}, {source} kaynağından.",
-      "source": "Güncellemeler GitHub Releases'ten veya resmi Argus yansısından gelir. Argus, yüklemeden önce yükleyici imzasını doğrular."
+      "source": "Güncellemeler GitHub üzerindeki iceblyte/portable-releases kaynağından gelir; yüklemeden önce SHA-256 doğrulanır."
     },
     "restart": "Yeniden başlat ve güncelle",
     "download": "İndir",
@@ -539,14 +539,14 @@
     },
     "route": {
       "label": "İndirme kaynağı",
-      "desc": "GitHub proxy'leri üçüncü taraflarca işletilir ve bu bilgisayarın IP adresini ve indirdiği dosyaları görebilir. Yükleyiciler imza ve sürüm denetimlerinden geçmek zorundadır.",
-      "auto": "Otomatik (GitHub, resmi yansı, ardından proxy'ler)",
+      "desc": "GitHub proxy'leri üçüncü taraflarca işletilir ve bu bilgisayarın IP adresini ve indirilen dosyaları görebilir. Güncellemeler SHA-256 doğrulamasından geçmelidir.",
+      "auto": "Otomatik (GitHub, ardından proxy'ler)",
       "direct": "Yalnızca GitHub",
       "proxy": "Yalnızca GitHub proxy'si"
     },
     "proxy": {
       "label": "GitHub proxy'si",
-      "fallback": "GitHub ve resmi yansı kullanılamıyorsa Argus önce bu proxy'yi, ardından diğer yerleşik proxy'leri dener.",
+      "fallback": "GitHub kullanılamıyorsa Argus önce bu proxy'yi, sonra diğer yerleşik proxy'leri dener.",
       "only": "Tüm güncelleme istekleri bu proxy üzerinden geçer.",
       "custom": "Özel…"
     },
@@ -787,5 +787,10 @@
   },
   "confirmEnd": {
     "title": "Görevi sonlandırmadan önce onayla"
+  },
+  "portableWarning": {
+    "title": "Program klasörünün dışına sistem verileri yazılır",
+    "body": "Bu özellik program klasörünün dışında kalıcı izler bırakır; taşınabilir klasörü silmek bunları kaldırmaz. Devam edilsin mi?",
+    "confirm": "Devam"
   }
 }

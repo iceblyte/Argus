@@ -80,6 +80,7 @@
     "proxyQuery": "La dirección del proxy no puede contener «?» ni «#».",
     "addressInvalid": "Dirección de actualización no válida",
     "signatureFailed": "La actualización falló en la verificación de firma y fue descartada",
+    "checksumFailed": "No se pudo verificar la suma de comprobación del paquete de actualización; se descartó",
     "notFound": "No se encontró información de actualización",
     "timeout": "Se agotó el tiempo de conexión",
     "connectFailed": "No se pudo conectar",

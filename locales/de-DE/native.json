@@ -79,6 +79,7 @@
     "proxyQuery": "Die Proxy-Adresse darf weder „?“ noch „#“ enthalten.",
     "addressInvalid": "Ungültige Update-Adresse",
     "signatureFailed": "Das Update hat die Signaturüberprüfung nicht bestanden und wurde verworfen",
+    "checksumFailed": "Die Prüfsumme des Update-Pakets konnte nicht bestätigt werden; es wurde verworfen",
     "notFound": "Keine Update-Informationen gefunden",
     "timeout": "Zeitüberschreitung bei der Verbindung",
     "connectFailed": "Es konnte keine Verbindung hergestellt werden",

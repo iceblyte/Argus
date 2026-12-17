@@ -104,7 +104,7 @@
   },
   "portable": {
     "title": "Dies ist die portable Version",
-    "body": "Die portable Version bietet keine In-App-Updates, keine Startmenüverknüpfung und keinen Deinstallationseintrag und aktualisiert den Dienst nicht automatisch. Für den Alltag wird die installierte Version empfohlen (Einstellungen und Verlauf bleiben erhalten).",
+    "body": "Eine portable Version speichert ihre Daten im Ordner data neben dem Programm. Der portable Ordner hat keine Startmenü-Verknüpfung; privilegierter Dienst, Administratormodus und Task-Manager-Ersetzung sind standardmäßig aus und werden nicht vorgeschlagen; manuelles Aktivieren hinterlässt dauerhafte Dateien außerhalb des Programmordners. Mit Scoop installieren und mit scoop update argus aktualisieren.",
     "website": "Von der Website herunterladen",
     "github": "Von GitHub herunterladen"
   },

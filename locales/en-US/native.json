@@ -79,6 +79,7 @@
     "proxyQuery": "The proxy address can't contain ? or #",
     "addressInvalid": "Invalid update address",
     "signatureFailed": "The update failed signature verification and was discarded",
+    "checksumFailed": "The update archive failed checksum verification and was discarded",
     "notFound": "No update information found",
     "timeout": "Connection timed out",
     "connectFailed": "Couldn't connect",

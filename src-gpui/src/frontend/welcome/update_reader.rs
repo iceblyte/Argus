@@ -556,6 +556,7 @@ impl Desktop {
                 self.prefs.set("update.from", &self.held.info.version);
                 self.install_update(window, cx);
             }
+            UpdatePhase::Available if status.scoop => {}
             UpdatePhase::Available => {
                 let version = status.version.clone().unwrap_or_default();
                 self.request(
@@ -635,9 +636,10 @@ impl Desktop {
             }
         };
         let subtitle = self.update_subtitle(status, &target, offer);
+        let scoop = status.is_some_and(|status| status.scoop);
         let can_install =
             offer && matches!(state, Some(UpdatePhase::Ready | UpdatePhase::Installing));
-        let can_download = offer && state == Some(UpdatePhase::Available);
+        let can_download = offer && state == Some(UpdatePhase::Available) && !scoop;
         // The installer's size, once known.
         let total = status
             .and_then(|status| status.total)
@@ -848,20 +850,24 @@ impl Desktop {
                                 ),
                             )
                         })
-                        .when(can_download, |d| {
-                            d.child(
-                                self.rise(
-                                    "update-rise-portable",
-                                    id,
-                                    6,
-                                    div()
-                                        .text_size(theme::font(12.))
-                                        .text_color(p.muted)
-                                        .child(label("updates.dialog.portable")),
-                                    cx,
-                                ),
-                            )
-                        })
+                        .when(
+                            can_download
+                                || (offer && scoop && state == Some(UpdatePhase::Available)),
+                            |d| {
+                                d.child(
+                                    self.rise(
+                                        "update-rise-portable",
+                                        id,
+                                        6,
+                                        div()
+                                            .text_size(theme::font(12.))
+                                            .text_color(p.muted)
+                                            .child(label("updates.dialog.portable")),
+                                        cx,
+                                    ),
+                                )
+                            },
+                        )
                         .when_some(failure, |d, failure| {
                             d.child(
                                 div()

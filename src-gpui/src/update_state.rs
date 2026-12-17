@@ -76,15 +76,17 @@ pub struct UpdateStatus {
     pub source: Option<String>,
     /// Not an installation (the standalone exe): updates are downloaded by hand.
     pub portable: bool,
+    /// Managed by Scoop: the app only points to `scoop update argus`.
+    #[serde(default)]
+    pub scoop: bool,
 }
 
-/// The verified installer of `version`, on disk.
+/// The verified portable update archive of `version`, on disk.
 #[derive(Clone)]
 pub(crate) struct Ready {
     pub(crate) version: String,
     pub(crate) path: PathBuf,
-    pub(crate) signature: String,
-    pub(crate) pq_signature: Option<String>,
+    pub(crate) sha256: String,
 }
 
 pub(crate) struct Inner {
@@ -129,6 +131,7 @@ impl Inner {
                 UpdatePhase::Idle
             },
             portable: self.status.portable,
+            scoop: self.status.scoop,
             ..Default::default()
         };
         true
@@ -195,7 +198,7 @@ impl Inner {
 /// wait for.
 pub struct Updates(
     pub(crate) Mutex<Inner>,
-    pub(crate) tokio::sync::watch::Sender<bool>,
+    #[allow(dead_code)] pub(crate) tokio::sync::watch::Sender<bool>,
 );
 
 /// Why an update was not installed. `cancelled`: the administrator prompt

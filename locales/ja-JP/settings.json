@@ -490,17 +490,17 @@
       "downloading": "{version}をダウンロードしています",
       "downloadingPercent": "{version} · {percent}% をダウンロード中",
       "ready": "Argus {version} の準備が整いました",
-      "installing": "{version} のインストーラーを起動中…",
+      "installing": "{version} の更新を適用しています…",
       "error": "アップデートに失敗しました"
     },
     "current": "現行バージョン {version}・{build}",
     "detail": {
-      "ready": "インストールには管理者権限が必要です。インストール中は Argus が終了し、完了すると再起動します。",
+      "ready": "更新中は Argus が終了してプログラムファイルを置き換え、完了後に自動で再起動します。データと設定は保持されます。",
       "downloaded": "{source} から {received} をダウンロードしました。",
       "downloadedOf": "{source} から {total} 中 {received} をダウンロードしました。",
       "checked": "最終チェック日：{time}。",
       "checkedFrom": "最終チェック：{time}、{source} から。",
-      "source": "アップデートは GitHub リリースまたは公式 Argus ミラーから提供されます。Argus は、インストール前にインストーラーの署名を検証します。"
+      "source": "更新は GitHub の iceblyte/portable-releases から取得し、インストール前に SHA-256 を検証します。"
     },
     "restart": "再起動とアップデート",
     "download": "ダウンロード",
@@ -522,14 +522,14 @@
     },
     "route": {
       "label": "ダウンロード元",
-      "desc": "GitHub プロキシは第三者が運営しており、この PC の IP アドレスとダウンロード対象のファイルを把握できます。インストーラーは署名とバージョン番号の検証に合格する必要があります。",
-      "auto": "自動（GitHub、公式ミラー、その後プロキシ）",
+      "desc": "GitHub プロキシは第三者が運営しており、この PC の IP アドレスとダウンロードしたファイルを確認できます。更新は SHA-256 検証に合格する必要があります。",
+      "auto": "自動（GitHub、プロキシ）",
       "direct": "GitHubのみ",
       "proxy": "GitHub プロキシのみ"
     },
     "proxy": {
       "label": "GitHub プロキシ",
-      "fallback": "GitHub と公式ミラーが利用できない場合、Argus はこのプロキシを試行し、次に他の組み込みプロキシを試行します。",
+      "fallback": "GitHub に接続できない場合、このプロキシ、続いて他の組み込みプロキシを試します。",
       "only": "すべての更新リクエストはこのプロキシを経由します。",
       "custom": "カスタム…"
     },
@@ -767,5 +767,10 @@
   },
   "confirmEnd": {
     "title": "タスクの終了前に確認する"
+  },
+  "portableWarning": {
+    "title": "プログラムフォルダー外にシステムデータを書き込みます",
+    "body": "この機能はプログラムフォルダー外に永続的な痕跡を残し、ポータブルフォルダーを削除しても消去されません。続行しますか？",
+    "confirm": "続行"
   }
 }

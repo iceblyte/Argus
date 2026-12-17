@@ -40,6 +40,7 @@ mod tray_anchor;
 mod ui_stall;
 mod update_check;
 mod update_signature;
+mod update_archive;
 mod update_state;
 mod update_transport;
 mod updater;
@@ -459,7 +460,6 @@ pub fn run() -> anyhow::Result<()> {
     if update_worker {
         updater::start(&host);
     }
-    options.hidden |= updater::take_relaunch_hidden(&host);
     log_start(options.hidden);
     memory_report::start(started, {
         let host = host.clone();

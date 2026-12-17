@@ -514,17 +514,17 @@
       "downloading": "Baixando {version}",
       "downloadingPercent": "Baixando {version} · {percent}%",
       "ready": "Argus {version} está pronto",
-      "installing": "Iniciando o instalador de {version}…",
+      "installing": "Aplicando a atualização de {version}…",
       "error": "Falha na atualização"
     },
     "current": "Versão atual {version} · {build}",
     "detail": {
-      "ready": "A instalação requer permissão de administrador. O Argus será fechado durante a instalação e reiniciado automaticamente ao concluir.",
+      "ready": "O Argus fecha enquanto os arquivos do programa são substituídos e reinicia automaticamente; dados e configurações são mantidos.",
       "downloaded": "Baixado {received} de {source}.",
       "downloadedOf": "Baixado {received} de {total} de {source}.",
       "checked": "Última verificação: {time}.",
       "checkedFrom": "Última verificação: {time}, de {source}.",
-      "source": "As atualizações vêm do GitHub Releases ou do espelho oficial do Argus. O Argus verifica a assinatura do instalador antes de instalar."
+      "source": "As atualizações vêm do iceblyte/portable-releases no GitHub; o SHA-256 é verificado antes da instalação."
     },
     "restart": "Reiniciar e atualizar",
     "download": "Baixar",
@@ -546,14 +546,14 @@
     },
     "route": {
       "label": "Fonte de download",
-      "desc": "Os proxies do GitHub são mantidos por terceiros e podem ver o endereço IP deste computador e os arquivos baixados. Os instaladores precisam passar pela verificação de assinatura e versão.",
-      "auto": "Automática (GitHub, espelho oficial e proxies)",
+      "desc": "Proxies do GitHub são de terceiros e podem ver o endereço IP deste PC e os arquivos baixados. As atualizações precisam passar na verificação SHA-256.",
+      "auto": "Automático (GitHub e depois proxies)",
       "direct": "Somente GitHub",
       "proxy": "Somente Proxy do GitHub"
     },
     "proxy": {
       "label": "Proxy do GitHub",
-      "fallback": "Se o GitHub e o espelho oficial estiverem indisponíveis, o Argus tenta este proxy e depois os outros proxies integrados.",
+      "fallback": "Se o GitHub não estiver disponível, o Argus tenta este proxy e depois os outros proxies integrados.",
       "only": "Todas as solicitações de atualização passam por este proxy.",
       "custom": "Personalizado…"
     },
@@ -795,5 +795,10 @@
   },
   "confirmEnd": {
     "title": "Confirmar antes de finalizar uma tarefa"
+  },
+  "portableWarning": {
+    "title": "Dados do sistema fora da pasta do programa",
+    "body": "Este recurso deixa dados persistentes fora da pasta do programa; excluir a pasta portátil não os removerá. Continuar?",
+    "confirm": "Continuar"
   }
 }

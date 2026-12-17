@@ -76,6 +76,7 @@
     "proxyQuery": "Proxy 位址不能包含 ? 或 #",
     "addressInvalid": "更新位址無效",
     "signatureFailed": "更新套件簽章驗證失敗，已捨棄",
+    "checksumFailed": "更新套件校驗和驗證失敗，已捨棄",
     "notFound": "未找到更新資訊",
     "timeout": "連線逾時",
     "connectFailed": "無法連線",

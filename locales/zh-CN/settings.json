@@ -486,17 +486,17 @@
       "downloading": "正在下载 {version}",
       "downloadingPercent": "正在下载 {version} · {percent}%",
       "ready": "Argus {version} 已准备就绪",
-      "installing": "正在启动 {version} 的安装程序…",
+      "installing": "正在应用 {version} 的更新…",
       "error": "更新失败"
     },
     "current": "当前版本 {version} · {build}",
     "detail": {
-      "ready": "安装需要管理员授权；安装期间 Argus 将退出，完成后自动重新启动。",
+      "ready": "更新期间 Argus 将退出并替换程序文件，完成后自动重新启动；数据与设置保留。",
       "downloaded": "已下载 {received}，来自 {source}。",
       "downloadedOf": "已下载 {received} / {total}，来自 {source}。",
       "checked": "上次检查：{time}。",
       "checkedFrom": "上次检查：{time}，来自 {source}。",
-      "source": "更新来自 GitHub Releases 或 Argus 官方镜像，安装前校验安装包签名。"
+      "source": "更新来自 GitHub 上的 iceblyte/portable-releases，安装前校验 SHA-256。"
     },
     "restart": "重启并更新",
     "download": "前往下载",
@@ -518,14 +518,14 @@
     },
     "route": {
       "label": "下载线路",
-      "desc": "加速代理由第三方提供，可获知本机的 IP 地址及所下载的文件；安装包须通过签名与版本号校验。",
-      "auto": "自动（GitHub、官方镜像、加速代理）",
+      "desc": "加速代理由第三方提供，可获知本机的 IP 地址及所下载的文件；更新包须通过 SHA-256 校验。",
+      "auto": "自动（GitHub、加速代理）",
       "direct": "仅连接 GitHub",
       "proxy": "仅使用加速代理"
     },
     "proxy": {
       "label": "加速代理",
-      "fallback": "GitHub 和官方镜像均连接失败时，依次尝试此代理和其他内置代理。",
+      "fallback": "GitHub 连接失败时，依次尝试此代理和其他内置代理。",
       "only": "所有更新请求均经由此代理。",
       "custom": "自定义…"
     },
@@ -763,5 +763,10 @@
   },
   "confirmEnd": {
     "title": "结束进程前确认"
+  },
+  "portableWarning": {
+    "title": "将在程序目录外写入系统数据",
+    "body": "此功能会在程序目录外留下持久痕迹，删除便携目录不会清除。是否继续？",
+    "confirm": "继续"
   }
 }

@@ -22,7 +22,7 @@
     "ready": "Argus {version} está listo",
     "available": "Argus {version} está disponible",
     "downloading": "Descargando Argus {version}",
-    "installing": "Iniciando el instalador",
+    "installing": "Aplicando la actualización",
     "installed": "Novedades de Argus {version}",
     "current": "Versión actual",
     "previous": "Antes de la actualización",
@@ -30,7 +30,7 @@
     "stable": "Estable",
     "beta": "Beta",
     "released": "Lanzado {date}",
-    "verified": "Firma verificada",
+    "verified": "SHA-256 verificado",
     "source": "De {source}",
     "progress": "{received} de {total} descargado",
     "changes": {
@@ -43,8 +43,8 @@
     "earlier": "Las notas de versiones anteriores están en GitHub.",
     "empty": "No hay notas de la versión para mostrar aquí; consulte los lanzamientos en GitHub.",
     "language": "Algunas de estas notas de la versión solo están disponibles en chino.",
-    "hint": "La instalación requiere permiso de administrador. Argus se cierra brevemente y se vuelve a abrir en la misma página cuando finaliza la instalación.",
-    "portable": "La versión portátil no se actualiza automáticamente. Descargue la nueva versión desde la página de lanzamiento.",
+    "hint": "Argus se cierra mientras se reemplazan los archivos del programa y se vuelve a abrir en la misma página al terminar.",
+    "portable": "Esta instalación la gestiona Scoop. Ejecuta scoop update argus en una terminal para actualizar.",
     "github": "Ver en GitHub",
     "install": "Reiniciar y actualizar",
     "starting": "Iniciando…",
@@ -59,7 +59,7 @@
     "confirm": "Actualizar servicio"
   },
   "notification": {
-    "ready": "La actualización se ha descargado y su firma se ha verificado. Haga clic para ver las novedades e instalarla.",
-    "available": "La versión portátil se actualiza descargando la nueva versión desde la página de lanzamiento. Haga clic para ver las novedades."
+    "ready": "La actualización se ha descargado y verificado con SHA-256. Haz clic para ver las novedades e instalarla.",
+    "available": "Hay una nueva versión. Haz clic para ver las novedades; en instalaciones de Scoop ejecuta scoop update argus."
   }
 }

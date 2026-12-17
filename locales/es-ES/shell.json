@@ -105,7 +105,7 @@
   },
   "portable": {
     "title": "Esta es la versión portátil",
-    "body": "La versión portátil no incluye actualizaciones integradas, acceso directo en el menú Inicio ni entrada de desinstalación, y no actualiza el servicio automáticamente. Se recomienda la versión instalada para uso diario (se conservan ajustes e historial).",
+    "body": "Una versión portátil guarda sus datos en la carpeta data junto al programa. La carpeta portátil no tiene acceso directo en el menú Inicio; el servicio con privilegios, el modo administrador y la sustitución del Administrador de tareas están desactivados de forma predeterminada y no se sugieren, y activarlos deja datos persistentes fuera de la carpeta del programa. Instala con Scoop y actualiza con scoop update argus.",
     "website": "Descargar desde el sitio web",
     "github": "Descargar desde GitHub"
   },

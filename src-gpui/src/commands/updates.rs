@@ -67,10 +67,9 @@ pub fn open_repository() -> Result<(), String> {
     app_commands::open_repository(&HostShellPort(None), updater::REPO)
 }
 
-/// Opens the website's download page in the interface language: where a
-/// portable copy is sent for the installer.
+/// Opens the portable-releases page where this fork's archives live.
 pub fn open_download_page() -> Result<(), String> {
-    app_commands::open_download_page(&HostShellPort(None))
+    crate::shell::open_url(&format!("{}/releases/latest", updater::RELEASES_REPO))
 }
 
 /// Opens one of the project's pages named by `argus_app::commands::project_page`.
@@ -85,9 +84,9 @@ pub fn open_help(help: crate::help::Help) -> Result<(), String> {
     HostShellPort(None).open_url(&help.url(app_commands::homepage(), argus_core::i18n::locale()))
 }
 
-/// Opens the newest release on GitHub, with the installer among its files.
+/// Opens the newest portable release on GitHub.
 pub fn open_latest_release() -> Result<(), String> {
-    app_commands::open_latest_release(&HostShellPort(None), updater::REPO)
+    crate::shell::open_url(&format!("{}/releases/latest", updater::RELEASES_REPO))
 }
 
 /// Opens the group invitation in the default browser, which hands it to QQ.

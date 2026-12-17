@@ -165,7 +165,10 @@ impl Desktop {
                 .into_any_element(),
             );
         }
-        if state == Some(UpdatePhase::Available) && !version.is_empty() {
+        if state == Some(UpdatePhase::Available)
+            && !version.is_empty()
+            && !status.is_some_and(|status| status.scoop)
+        {
             let version = version.to_owned();
             controls.push(
                 self.btn(
