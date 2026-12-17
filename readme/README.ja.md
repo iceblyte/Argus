@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> このリポジトリは [Ray-lea/Argus](https://github.com/Ray-lea/Argus) のフォークで、Windows x64 のポータブル版と Scoop のみを配布します。ダウンロード、Scoop、データの保存先、更新、署名については [简体中文](../README.md) / [English](README.en.md) を参照してください。以下のセクションは上流の Argus の説明です。
+<!-- fork:end -->
+
 <a href="https://argustask.com/ja/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/ja-dark.svg"><img src="../docs/images/website/ja-light.svg" alt="公式サイトとデモ"></picture></a>
 
 [![最新バージョン](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=%E6%9C%80%E6%96%B0%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
@@ -133,9 +138,17 @@ AI クライアントはデータを読み取るだけで、プロセスの終�
 
 ## 📦 ダウンロード
 
-最新版は [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) または[公式ダウンロード ページ](https://argustask.com/ja/download/)から取得できます。
+このブランチは [Ray-lea/Argus](https://github.com/Ray-lea/Argus) のフォークで、[portable-releases](https://github.com/iceblyte/portable-releases) でポータブル版と Scoop を配布します。バージョン 0.8.0 は[リリースページ](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0)と[来歴](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md)を参照してください。
 
-インストール版とポータブル版の違い、ダウンロードの検証、更新方法は [インストールと更新](../docs-en/start/install.md)（英語）を参照してください。
+- **ポータブル版**：`argus-v<version>-windows-x64.zip` を展開して実行します。データはプログラム横の `data` フォルダーに保存され、アプリ内更新は `SHA256SUMS.txt` を検証します。
+- **Scoop**：
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+`SHA256SUMS.txt` にはアーカイブと対応するソースアーカイブ `argus-v<version>-source.zip` の SHA-256 が記載されています。データの場所、自動起動、更新、権限の警告、アンインストールは [Installation and updates](../docs-en/start/install.md)（英語）を参照してください。
 
 <a id="system-requirements"></a>
 

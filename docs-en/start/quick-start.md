@@ -4,14 +4,12 @@ This guide walks through downloading, installing, and launching Argus for the fi
 
 ## 1. Download and install
 
-The installed version supports in-app updates and is recommended for most users. Follow these steps to install:
+This branch is distributed as a green portable build and through Scoop, with releases published in [portable-releases](https://github.com/iceblyte/portable-releases). Follow these steps to get started:
 
-1. Open the [official download page](https://argustask.com/download/) and download the installer matching your PC's architecture: `Argus_<version>_x64-setup.exe` for x64 PCs or `Argus_<version>_arm64-setup.exe` for ARM64 PCs.
-2. Run the installer and approve the Windows administrator prompt.
-3. Click **Install** on the setup page.
-4. Once installation completes, click **Launch Argus**.
+1. Download `argus-v<version>-windows-x64.zip` from the [release page](https://github.com/iceblyte/portable-releases/releases), or install `iceblyte/argus` with Scoop.
+2. Unzip it into any folder and run `argus.exe`; data stays in the `data` folder beside the program. Scoop installations keep data in `persist\argus\data`.
 
-Argus can also be used without installing: the portable version is a single executable. See [Choosing a version](install.md#choosing-a-version) for differences between the two editions.
+See [Choosing a version](install.md#choosing-a-version) for the differences between the two editions and how to verify downloads.
 
 ## 2. Complete the welcome guide
 
@@ -26,7 +24,7 @@ On first launch, Argus opens the welcome guide to configure the essentials:
 7. Whether to replace Windows Task Manager with Argus.
 8. Tips for common actions.
 
-Changes on each step are saved immediately. Click **Skip** or press Esc on any step to finish the guide; it can be reopened anytime from the **About** page.
+Changes on each step are saved immediately. Click **Skip** or press Esc on any step to finish the guide; it can be reopened anytime from the **About** page. In portable mode the onboarding steps for Run as administrator, the privileged service, kernel sensors and Task Manager replacement are hidden; enabling them manually warns that they leave persistent traces outside the program folder.
 
 > [!TIP]
 > If you are not sure whether you need the privileged service, kernel sensors, or Task Manager replacement, skip those steps for now and turn them on later in **Settings**.
@@ -106,7 +104,7 @@ In the **Replace Task Manager** card under **Settings → Permissions**, click *
 <details>
 <summary>Where are settings and history stored?</summary>
 
-Settings are stored in `%APPDATA%\dev.argus.taskmanager`, and history records and diagnostic logs are stored in `%LOCALAPPDATA%\dev.argus.taskmanager`. Both the installed and portable versions share this data, so switching between them requires no reconfiguration.
+The green portable version stores settings, history records and diagnostic logs in `<program folder>\data`; Scoop installations store them in `%USERPROFILE%\scoop\persist\argus\data`. See [Data locations](install.md#data-locations) for details.
 
 </details>
 

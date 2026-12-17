@@ -388,7 +388,7 @@ Step 1 removes the History page's saved time range: v0.5.0 and earlier saved cli
 
 ## Data Directories and Identifiers
 
-The configuration directory stores `settings.json` and `preferences.json`; the local data directory stores update files, diagnostic logs, and the disk-details read marker.
+Green portable and Scoop builds carry a `portable` marker file beside `argus.exe` and store all configuration and local data under `<program folder>\data` (Scoop links that folder to `persist\argus\data` through `persist: data`). `settings.json`, `preferences.json`, history, diagnostic logs, the disk-details read marker and update files live in that directory instead of the user's AppData folders. Installed builds and development builds without the marker keep using `%APPDATA%\<identifier>` and `%LOCALAPPDATA%\<identifier>`.
 
 Release identifiers come from `resources/app.json`. Development builds append `.devbuild` and a stable workspace fingerprint so separate workspaces isolate their settings and single-instance locks; tests can also pass an explicit isolated identifier.
 
@@ -556,11 +556,11 @@ Because calling this API from an elevated process launches the file manager elev
 
 ## Updates
 
-The updater handles downloading, cancellation, and pre-install re-verification. The client verifies installer and release-note signatures against the public key in `resources/app.json` and checks that the signed version matches.
+The portable updater reads the release Atom feed of `iceblyte/portable-releases`, downloads `argus-v<version>-windows-x64.zip` and `SHA256SUMS.txt`, verifies SHA-256, and caches the archive in the `updates` subfolder of the data directory.
 
-The installer exits running UI copies, updates existing administrator startup records, and refreshes the privileged service. Installed copies running via administrator startup or Task Manager replacement still support in-app updates, while portable builds provide a download link.
+On install it extracts the archive to `updates\staging` and launches the new executable in `--argus-apply-update` mode. The helper waits for the old process to exit, replaces the program files while keeping `data`, and restarts. Scoop installations, recognized by `apps\argus\current` or a `persist` junction, only display the `scoop update argus` prompt.
 
-`--argus-updater-check` reports the installation type before UI startup for packaging verification.
+`--argus-updater-check` reports the installation type before UI startup for packaging verification (0 for installed, 1 for portable).
 
 ## Update Notifications
 

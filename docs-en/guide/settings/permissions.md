@@ -64,6 +64,8 @@ The installed version defaults to Program Files. The installer checks permission
 
 The portable version can be placed anywhere. If its folder is writable by standard users (such as Downloads or Desktop), existing malware on the PC could replace `argus.exe` beforehand and abuse the user's administrator approval to gain SYSTEM privileges.
 
+The green portable and Scoop versions keep Run as administrator, the privileged service, Task Manager replacement and kernel sensors disabled by default and do not recommend them during onboarding. Before one of these features is enabled manually, Argus warns that it leaves persistent traces outside the program folder and that deleting the portable folder will not remove them.
+
 ### Starting and updating the service
 
 When the service is stopped, click **Start service**. When the protocol version is incompatible, click **Update service** to replace the service binary in the protected directory. Until the connection is restored, manual actions and rules run with Argus's own permissions, and service-dependent readings are temporarily unavailable.

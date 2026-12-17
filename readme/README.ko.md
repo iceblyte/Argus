@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> 이 저장소는 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)의 포크로, Windows x64 포터블 빌드와 Scoop만 배포합니다. 다운로드, Scoop, 데이터 경로, 업데이트 및 서명은 [简体中文](../README.md) / [English](README.en.md)를 참고하세요. 아래 나머지 섹션은 업스트림 Argus 설명입니다.
+<!-- fork:end -->
+
 <a href="https://argustask.com/ko/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/ko-dark.svg"><img src="../docs/images/website/ko-light.svg" alt="공식 웹 사이트 및 라이브 데모"></picture></a>
 
 [![최신 버전](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=%EC%B5%9C%EC%8B%A0+%EB%B2%84%EC%A0%84&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
@@ -133,9 +138,17 @@ AI 클라이언트는 데이터를 읽기만 할 수 있으며 프로세스를 �
 
 ## 📦 다운로드
 
-최신 버전은 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 또는 [공식 다운로드 페이지](https://argustask.com/ko/download/)에서 받을 수 있습니다.
+이 브랜치는 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)의 포크로 [portable-releases](https://github.com/iceblyte/portable-releases)에서 포터블 빌드와 Scoop을 배포합니다. 버전 0.8.0은 [릴리스 페이지](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0)와 [출처 정보](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md)를 참고하세요.
 
-설치 버전과 포터블 버전의 차이, 다운로드 확인 및 업데이트 방법은 [설치 및 업데이트](../docs-en/start/install.md)(영어)를 참고하세요.
+- **포터블 빌드**: `argus-v<version>-windows-x64.zip`의 압축을 풀고 실행하세요. 데이터는 프로그램 옆의 `data` 폴더에 저장되며 앱 내 업데이트는 `SHA256SUMS.txt`를 검증합니다.
+- **Scoop**:
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+`SHA256SUMS.txt`에는 압축 파일과 해당 소스 아카이브 `argus-v<version>-source.zip`의 SHA-256이 있습니다. 데이터 위치, 자동 시작, 업데이트, 권한 경고 및 제거 방법은 [Installation and updates](../docs-en/start/install.md)(영어)를 참고하세요.
 
 <a id="system-requirements"></a>
 

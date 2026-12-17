@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> 本分支是 [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 的 fork，僅分發 Windows x64 綠色可攜版與 Scoop。下載、Scoop、資料位置、更新與簽署說明以 [简体中文](../README.md) / [English](README.en.md) 為準；下方其餘章節沿用上游 Argus 的說明。
+<!-- fork:end -->
+
 <a href="https://argustask.com/zh-TW/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/zh-TW-dark.svg"><img src="../docs/images/website/zh-TW-light.svg" alt="官網與線上體驗"></picture></a>
 
 [![最新版本](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=Release&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
@@ -131,9 +136,17 @@ AI 用戶端只能讀取資料，無法結束處理程序或變更設定；不�
 
 ## 📦 下載
 
-可在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 或[官網下載頁](https://argustask.com/zh-TW/download/)取得最新版本。
+本分支是 [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 的 fork，以綠色可攜版和 Scoop 方式分發，發布在 [portable-releases](https://github.com/iceblyte/portable-releases)。目前版本 0.8.0 見[發布頁面](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0)與[溯源說明](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md)。
 
-安裝版與免安裝版的差異、下載驗證與更新方式見[安裝與更新](../docs/start/install.md)（簡體中文）。
+- 綠色可攜版：解壓縮 `argus-v<版本>-windows-x64.zip` 即用，資料保存在程式旁的 `data` 資料夾，支援應用程式內更新（驗證 `SHA256SUMS.txt`）；
+- Scoop：
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+`SHA256SUMS.txt` 列出壓縮檔與對應原始碼封存 `argus-v<版本>-source.zip` 的 SHA-256。資料位置、開機自啟、更新、權限提示與解除安裝說明見[安裝與更新](../docs/start/install.md)（簡體中文）。
 
 <a id="system-requirements"></a>
 

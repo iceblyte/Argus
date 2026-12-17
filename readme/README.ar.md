@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> هذا الفرع هو fork من [Ray-lea/Argus](https://github.com/Ray-lea/Argus) ويوزّع فقط النسخة المحمولة لنظام Windows x64 وScoop. راجع [简体中文](../README.md) / [English](README.en.md) للتنزيل وScoop ومواضع البيانات والتحديث وتوقيع الشيفرة؛ تصف الأقسام التالية Argus الأصلي.
+<!-- fork:end -->
+
 <a href="https://argustask.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/ar-dark.svg"><img src="../docs/images/website/ar-light.svg" alt="الموقع الرسمي والتجربة المباشرة"></picture></a>
 
 جرّب الواجهة الكاملة والجولة الإرشادية مباشرة في المتصفح على [الموقع الرسمي](https://argustask.com/en/) دون الحاجة إلى التثبيت
@@ -127,15 +132,17 @@
 
 ## 📦 التنزيل
 
-احصل على أحدث إصدار مستقر وقيم SHA-256 للتحقق من [صفحة التنزيل الرسمية](https://argustask.com/en/download/). وجميع الإصدارات متاحة في [GitHub Releases](https://github.com/Ray-lea/Argus/releases).
+هذا الفرع هو fork من [Ray-lea/Argus](https://github.com/Ray-lea/Argus) ويوزّع النسخة المحمولة وScoop عبر [portable-releases](https://github.com/iceblyte/portable-releases). راجع [صفحة الإصدار](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0) للإصدار 0.8.0 و[مصدر البناء](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md).
 
-| الملف | الوصف |
-| --- | --- |
-| `Argus_<version>_x64-setup.exe` / `Argus_<version>_arm64-setup.exe` | **برنامج التثبيت (موصى به).** يُثبَّت لجميع المستخدمين في `Program Files`؛ ويتطلب التثبيت والتحديث صلاحيات المسؤول. يدعم التحديثات داخل التطبيق. |
-| `Argus_<version>_x64.exe` / `Argus_<version>_arm64.exe` | **النسخة المحمولة.** تعمل مباشرة بوصفها ملفًا تنفيذيًا مستقلًا وتشارك الإعدادات والسجل مع النسخة المثبّتة؛ ولا تدعم التحديث التلقائي. |
-| `SHA256SUMS.txt` | قيم SHA-256 للتحقق من ملفات الإصدار أعلاه. |
+- **النسخة المحمولة**: فُكّ ضغط `argus-v<version>-windows-x64.zip` وشغّل التطبيق؛ تُحفظ البيانات في مجلد `data` بجوار البرنامج، وتتحقق التحديثات داخل التطبيق من `SHA256SUMS.txt`.
+- **Scoop**:
 
-[سياسة توقيع الشيفرة](#code-signing-policy) · [سياسة الخصوصية](../PRIVACY.md#english)
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+تسرد `SHA256SUMS.txt` قيم SHA-256 للأرشيف ولأرشيف المصدر `argus-v<version>-source.zip`. راجع [Installation and updates](../docs-en/start/install.md) (بالإنجليزية) لمواضع البيانات والبدء عند تسجيل الدخول والتحديث والتحذيرات والإزالة.
 
 ## 💻 متطلبات النظام
 

@@ -99,13 +99,7 @@ Minimized and tray refresh intervals are not part of onboarding; both default to
 
 ### Portable Version Notice
 
-In the portable version, a note below **Display language** in step 1 explains what is missing compared to the installed version: in-app updates, Start menu shortcuts and an uninstall entry, and automatic updates of the privileged service and Task Manager replacement alongside Argus. **Download from the website** opens the official download page, and **Download from GitHub** opens the latest GitHub release.
-
-After first-run onboarding finishes, a toast in the bottom-right corner shows the same notice and both download links for about 30 seconds (staying open while hovered). Accounts that previously completed onboarding see this notice the next time they start the portable version and open the window.
-
-This notice appears only once per Windows account: reopening onboarding from the About page does not show it again, and the GitHub star reminder is suppressed on the run where this notice appears. Launches triggered via Task Manager replacement skip the notice and defer it to the next normal launch.
-
-The installed and portable versions share settings and history data, so switching to the installed version requires no reconfiguration.
+In the portable version, a note below **Display language** in step 1 and the first time each Windows account enters the main window after onboarding explains the differences and provides download links. Data is stored in the `data` folder beside the program, and in-app updates come from `portable-releases`. The green portable version has no Start menu shortcut, and the privileged service, Run as administrator, Task Manager replacement and kernel sensors are off by default and not promoted during onboarding. See [Installation and updates](../start/install.md) for details.
 
 ## Pages
 

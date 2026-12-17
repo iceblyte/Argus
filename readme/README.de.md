@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> Dieser Fork von [Ray-lea/Argus](https://github.com/Ray-lea/Argus) vertreibt nur den portablen Windows-x64-Build und Scoop. Download, Scoop, Datenpfade, Updates und Signierung stehen in [简体中文](../README.md) / [English](README.en.md); die übrigen Abschnitte unten beschreiben das Upstream-Argus.
+<!-- fork:end -->
+
 <a href="https://argustask.com/de/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/de-dark.svg"><img src="../docs/images/website/de-light.svg" alt="Website und Live-Demo"></picture></a>
 
 [![Aktuelle Version](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=Aktuelle+Version&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
@@ -133,9 +138,17 @@ KI-Clients können nur Daten lesen, aber keine Prozesse beenden oder Einstellung
 
 ## 📦 Download
 
-Die aktuelle Version steht unter [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) oder auf der [offiziellen Downloadseite](https://argustask.com/de/download/) bereit.
+Dieser Branch ist ein Fork von [Ray-lea/Argus](https://github.com/Ray-lea/Argus) und verteilt einen portablen Build und Scoop über [portable-releases](https://github.com/iceblyte/portable-releases). Version 0.8.0 steht auf der [Release-Seite](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0) mit [Provenance](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md).
 
-Die Unterschiede zwischen installierter und portabler Version, die Prüfung der Downloads und Updates beschreibt [Installation und Updates](../docs-en/start/install.md) auf Englisch.
+- **Portable**: `argus-v<version>-windows-x64.zip` entpacken und starten; Daten bleiben im Ordner `data` neben dem Programm, und In-App-Updates prüfen `SHA256SUMS.txt`.
+- **Scoop**:
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+`SHA256SUMS.txt` enthält die SHA-256-Werte des Archivs und des Quellarchivs `argus-v<version>-source.zip`. Datenpfade, Autostart, Updates, Berechtigungshinweise und Deinstallation beschreibt [Installation and updates](../docs-en/start/install.md) (auf Englisch).
 
 <a id="system-requirements"></a>
 

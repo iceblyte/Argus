@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> Ce fork de [Ray-lea/Argus](https://github.com/Ray-lea/Argus) ne distribue que la version portable Windows x64 et Scoop. Le téléchargement, Scoop, les chemins de données, les mises à jour et la signature sont décrits dans [简体中文](../README.md) / [English](README.en.md) ; les sections ci-dessous décrivent l’Argus d’origine.
+<!-- fork:end -->
+
 <a href="https://argustask.com/fr/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/fr-dark.svg"><img src="../docs/images/website/fr-light.svg" alt="Site web et démo"></picture></a>
 
 [![Dernière version](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=Derni%C3%A8re+version&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
@@ -133,9 +138,17 @@ Les clients IA peuvent seulement lire les données : ils ne peuvent ni arrêter 
 
 ## 📦 Téléchargement
 
-La dernière version est disponible sur [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) ou sur la [page officielle de téléchargement](https://argustask.com/fr/download/).
+Cette branche est un fork de [Ray-lea/Argus](https://github.com/Ray-lea/Argus) qui distribue une version portable et Scoop via [portable-releases](https://github.com/iceblyte/portable-releases). La version 0.8.0 est sur la [page de version](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0) et dans la [provenance](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md).
 
-Les différences entre la version installée et la version portable, la vérification des téléchargements et les mises à jour sont décrites dans [Installation et mises à jour](../docs-en/start/install.md), en anglais.
+- **Portable** : décompressez `argus-v<version>-windows-x64.zip` puis exécutez-le ; les données restent dans le dossier `data` à côté du programme et les mises à jour intégrées vérifient `SHA256SUMS.txt`.
+- **Scoop** :
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+`SHA256SUMS.txt` contient les SHA-256 de l’archive et de l’archive source `argus-v<version>-source.zip`. Voir [Installation and updates](../docs-en/start/install.md) (en anglais) pour les chemins de données, le démarrage automatique, les mises à jour, les avertissements d’autorisation et la désinstallation.
 
 <a id="system-requirements"></a>
 

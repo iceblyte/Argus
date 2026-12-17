@@ -14,7 +14,7 @@ Click the tray icon or press Ctrl+Alt+Esc to show or hide the window; the shortc
 - Pressing the shortcut hides the window only if it is currently the active foreground window.
 - If the window is covered, minimized, or on another virtual desktop, Argus brings it to the front.
 
-Launching Argus again while an instance is running shows the existing window. Enabling **Start when signing in to Windows** launches Argus with `--hidden` so it starts quietly in the tray.
+Launching Argus again while an instance is running shows the existing window. Enabling **Start when signing in to Windows** creates `Argus.lnk` in the current account's Startup folder, pointing to the current `argus.exe` with `--hidden` so it starts quietly in the tray; no registry values are written. After a Scoop update the `current` link still points to the new version, so the shortcut stays valid; Scoop removes it on uninstall, while deleting a portable folder does not remove the shortcut.
 
 When [Run as administrator](settings/permissions.md#run-as-administrator) is enabled, all of these entry points share that authorization and sign-in autostart still remains hidden; this authorization is independent of the privileged service.
 

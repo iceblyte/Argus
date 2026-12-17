@@ -2,7 +2,7 @@
 
 This page describes the settings in the **Updates** section on the Settings page, how new versions are announced and installed, post-update release notes, the Star reminder, and how data is handled when upgrading from older versions.
 
-Argus retrieves new versions from GitHub Releases. The Automatic download source also supports the official manifest at `update.argustask.com` and versioned installers at `dl.argustask.com`.
+Argus retrieves new versions from the `argus-v<version>` releases of `iceblyte/portable-releases` on GitHub by reading that repository's release Atom feed.
 
 This section contains the following settings:
 
@@ -10,7 +10,7 @@ This section contains the following settings:
 - **Notify me when an update is available**: On by default. Shows a Windows notification once per version while the window is hidden in the tray or not in front; when off, notices appear only in the bottom-right corner while the window is visible.
 - **Show what's new after updating**: On by default. Displays the new version's release notes once when the window first opens after an update; when off, shows only a notice in the bottom-right corner. **See this version's changes** on the same row reopens the current version's release notes anytime.
 - **Update channel**: **Stable** (default) receives stable releases only. **Beta** also receives pre-releases such as `1.2.0-beta.1`. After switching back from Beta to Stable, the next update occurs only once a stable release is newer than the installed version.
-- **Download source**: **Automatic** (default, trying GitHub, the official Argus mirror, and GitHub proxies in order), **GitHub only**, or **GitHub proxy only**.
+- **Download source**: **Automatic** (default, trying GitHub and GitHub proxies in order), **GitHub only**, or **GitHub proxy only**.
 - **GitHub proxy**: Defaults to `gh-proxy.com`, with `gh-proxy.org` and `ghfast.top` also built in, or a custom proxy prefix placed before GitHub URLs (must use `https`).
 - **Star reminder**: On by default. Shows a card in the bottom-right corner of the window at most once a day inviting you to star Argus on GitHub.
 
@@ -18,26 +18,24 @@ This section contains the following settings:
 
 In the **Updates** section, the build type beside the current version reflects the running binary: development builds are labeled separately, local test builds and pre-releases show as Beta, and official releases show as Stable. **Update channel** controls which channel future checks query without changing the current build's label.
 
-The installed version supports in-app updates, including instances opened via administrator startup or Task Manager replacement. When the portable version detects a new release, it shows the release notes and provides **Download** to replace the files manually. Development builds skip update checks.
+The green portable version supports in-app updates. When it finds a new release, it downloads `argus-v<version>-windows-x64.zip` from `portable-releases` and verifies its SHA-256 against `SHA256SUMS.txt`. After the user confirms, Argus exits, replaces the program files and restarts while keeping `data`. Scoop installations only display `scoop update argus` and never download or replace files themselves. Development builds skip update checks.
 
 ## Proxies and signature verification
 
 > [!NOTE]
 > Third-party GitHub proxies can see this PC's IP address and the files it requests.
 
-Argus verifies the installer signature and the version number bound to it, installing only packages that pass verification and are newer than the current version. Release notes must also pass signature and version verification before being displayed.
-
-Starting with 0.8.0, installers and release notes carry an ML-DSA-65 post-quantum signature alongside the Minisign (Ed25519) signature. Version 0.8.0 verifies the post-quantum signature and writes the result to the diagnostic log, while installation eligibility still depends on the Minisign signature and version number.
+Argus only considers releases newer than the current version and checks the downloaded archive against the SHA-256 in `SHA256SUMS.txt`; archives that fail verification are not installed. Release notes are read from the release feed and then displayed.
 
 ## Update notifications
 
-When a new version is found, Argus downloads it in the background; once downloaded and signature-verified, it announces the update in the status bar, in the bottom-right corner or via a Windows notification, and in the system tray.
+The green portable version downloads the new release in the background when one is found; once downloaded and verified against its SHA-256, it announces the update in the status bar, in the bottom-right corner or via a Windows notification, and in the system tray. Scoop installations only announce the new version and wait for the user to run `scoop update argus`.
 
 On a subsequent check, if a previously downloaded version has been withdrawn, Argus removes its install entry. If a replacement version is published, Argus downloads it; if downloading fails, you can retry later.
 
 ### Status bar version number
 
-The version number on the left end of the status bar changes to an accent-colored "Install x.y.z", visible on every page with a tooltip on hover. During downloads, this area shows download progress. The portable version does not download automatically and instead shows "New version x.y.z".
+The version number on the left end of the status bar changes to an accent-colored "Install x.y.z", visible on every page with a tooltip on hover. During downloads, this area shows download progress. Scoop installations do not download automatically and instead show "New version x.y.z".
 
 Right-click the badge and choose **Don't remind me about this version** to dismiss it; afterward, only a dot indicator remains on **Settings** in the navigation bar and on the **Updates** section.
 
@@ -59,7 +57,7 @@ The tray icon displays an accent dot, the hover card highlights the new version 
 
 Once a new version is found, the status card in the **Updates** section shows a **See what's new** button. Click that button, the status bar update badge, **Update** in the quick panel, or the tray menu entry to open the update dialog; if the welcome guide is open, the dialog waits until the guide finishes.
 
-The dialog shows what changed between the current and new versions, the installer size, the signature verification result, and the install action. Entries for each version are grouped by category—such as new features, fixes, performance, and upgrade notes—with distinct colors and counts, and new features presented as cards.
+The dialog shows what changed between the current and new versions, the archive size, the SHA-256 verification result, and the update action. Entries for each version are grouped by category—such as new features, fixes, performance, and upgrade notes—with distinct colors and counts, and new features presented as cards.
 
 When spanning multiple versions, a summary bar above the list totals each category. The latest version starts expanded while skipped versions can be clicked to expand; **Expand all** and **Collapse all** beside the summary expand or collapse every version at once. In the post-update What's new dialog, every version starts expanded and can be collapsed by clicking.
 
@@ -71,19 +69,11 @@ Release notes are shown in the active display language. When a translation is un
 
 ## Installing updates
 
-Click **Restart and update** to start installation; administrator permission is required. Argus exits during installation while the installer displays only a progress bar, then automatically restarts Argus as a standard user on the same page. Updates started from a tray-hidden state keep Argus in the tray after restarting. Declining the administrator prompt cancels installation, and the update remains available to install later.
+After clicking **Restart and update** in the green portable version, Argus exits, replaces the current program with the files from the new archive and restarts automatically on the same page; `data`, settings and history are kept. Updates started from a tray-hidden state keep Argus in the tray after restarting. Scoop installations do not offer an install button; run `scoop update argus`.
 
-When the privileged service is installed, the installer updates the service within the same administrator authorization. When Task Manager replacement is enabled, replacement stays active and its UI and launcher are updated to the new version as well. If the installer cannot update the service, Argus asks whether to update it on the first launch after upgrading; see [Permissions](permissions.md).
+Update archives are cached in the `updates` folder under the application data directory (`<program folder>\data\updates` for the portable version and `persist\argus\data\updates` for Scoop). The SHA-256 is verified again before installing, and the archive is downloaded again if it was modified or deleted.
 
-Installers are cached in `%LOCALAPPDATA%\dev.argus.taskmanager\updates`. On restart, Argus validates the cache so ready updates can be installed directly. The signature is verified again before installation, redownloading if the file was modified or deleted, and the cache is cleared after installation completes.
-
-The installer file stays open across signature verification and launch. Setup launches from the installer's real path, so caching through a directory junction (such as after relocating AppData) works normally. If the resolved path contains a link, mount point, or other reparse point, Setup refuses to launch and explains why.
-
-If another program holds the Argus executable open, the installer displays the locking process, error code, and diagnostic log path. Close the blocking program and click **Retry** to continue, or click **Cancel** to exit Setup and keep the older version.
-
-If a game or security software keeps the file locked, exit that program normally or save your work and restart the PC before installing.
-
-The installer diagnostic log is written to the installing account's temporary directory at the path shown in the dialog. Even when elevating with a different administrator account, the original desktop account can still read that installation log.
+If another program holds the program files open, the update may fail and report it in the update status; close the blocking program and retry. Detailed errors are written to `logs\diagnostics\update.log`.
 
 ## Post-update release notes
 

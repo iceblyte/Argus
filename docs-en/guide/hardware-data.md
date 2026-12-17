@@ -210,7 +210,7 @@ The per-process network ETW session can be started by an elevated Argus instance
 
 ## System Compatibility
 
-Both installed and portable builds support Windows 10 22H2 (build 19045) and later on x64 and ARM64—including Windows 11—and require a DirectX 11-capable GPU and driver. Full feature verification uses Windows 10 22H2 as the baseline, while dedicated CPU collection verification also covers Windows 10 LTSC 2019 (17763) and 21H2.
+Argus supports Windows 10 22H2 (build 19045) and later on x64 and ARM64—including Windows 11—and requires a DirectX 11-capable GPU and driver; this fork publishes Windows x64 portable builds. Full feature verification uses Windows 10 22H2 as the baseline, while dedicated CPU collection verification also covers Windows 10 LTSC 2019 (17763) and 21H2.
 
 Verified x64 systems for CPU utilization accounting include Windows 10 LTSC 2019 (17763), 21H2, 22H2, and Windows 11 21H2, 22H2, 23H2, 24H2, 25H2, and 26H2. Overall, per-logical-processor, and per-process utilization all work with standard permissions.
 

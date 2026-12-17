@@ -27,9 +27,9 @@
 
 <a href="https://argustask.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/website/zh-CN-dark.svg"><img src="docs/images/website/zh-CN-light.svg" alt="官网与在线体验"></picture></a>
 
-[![最新版本](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![下载量](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
-[![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#-系统要求)
+[![Fork 便携版](https://img.shields.io/badge/%E4%BE%BF%E6%90%BA%E7%89%88-0.8.0-2f80ed)](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0)
+[![发布资产](https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E8%B5%84%E4%BA%A7-portable--releases-2ea44f)](https://github.com/iceblyte/portable-releases)
+[![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%2F%2011%20(x64)-0078D4)](#-系统要求)
 [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](LICENSE)
 
 <a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
@@ -93,7 +93,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 <td width="50%" valign="top"><b>外观与语言</b><br>Mica 材质，跟随系统强调色与深浅主题；支持 14 种界面语言</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>应用内更新</b><br>稳定版与测试版通道，后台下载，可查看更新说明</td>
+<td width="50%" valign="top"><b>应用内更新</b><br>便携版后台下载并校验 SHA-256，重启时替换；Scoop 版提示使用 <code>scoop update</code></td>
 <td width="50%" valign="top"><b>权限与隐私</b><br>标准权限即可查看全部进程；特权服务与管理员运行可按需开启。不含使用遥测与自动崩溃上报（<a href="PRIVACY.md#简体中文">隐私策略</a>）</td>
 </tr>
 </table>
@@ -102,9 +102,9 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 
 ## 📦 下载
 
-本分支以绿色便携版和 Scoop 方式分发，发布在 [portable-releases](https://github.com/iceblyte/portable-releases)。
+本分支是 [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 的 fork，以绿色便携版和 Scoop 方式分发，发布在 [portable-releases](https://github.com/iceblyte/portable-releases)。当前版本 0.8.0 见[发布页面](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0)与[溯源说明](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md)。
 
-- 绿色便携版：解压 `argus-v<版本>-windows-x64.zip` 即用，数据保存在程序旁的 `data` 文件夹；
+- 绿色便携版：解压 `argus-v<版本>-windows-x64.zip` 即用，数据保存在程序旁的 `data` 文件夹，支持应用内更新（校验 `SHA256SUMS.txt`）；
 - Scoop：
 
 ```powershell
@@ -113,11 +113,11 @@ scoop install iceblyte/argus
 ```
 
 <a id="便携版说明"></a>
-数据位置、开机自启快捷方式、更新方式与卸载说明见[安装与更新](docs/start/install.md)。
+`SHA256SUMS.txt` 列出压缩包与对应源码归档 `argus-v<版本>-source.zip` 的 SHA-256。数据位置、开机自启快捷方式、更新方式、权限提示与卸载说明见[安装与更新](docs/start/install.md)。
 
 ## 💻 系统要求
 
-- **操作系统**：Windows 10 22H2（内部版本 19045）及以上版本（含 Windows 11），支持 x64 与 ARM64 架构
+- **操作系统**：Windows 10 22H2（内部版本 19045）及以上版本（含 Windows 11）；本分支发布的便携版仅提供 x64 构建（源码支持 x64 与 ARM64 架构）
 - **图形**：支持 DirectX 11 的图形设备与驱动
 
 已验证的系统版本、功能差异与权限要求详见[兼容范围](docs/guide/hardware-data.md#系统兼容范围)。
@@ -138,7 +138,7 @@ scoop install iceblyte/argus
 
 ## 📚 文档
 
-除仓库内文档外，亦可浏览[在线文档](https://argustask.com/docs/)（含稳定版与开发版）。
+本分支的便携版与 Scoop 差异以仓库内文档为准，上游项目的[在线文档](https://argustask.com/docs/)（含稳定版与开发版）亦可参考。
 
 | 文档 | 内容概览 |
 | --- | --- |
@@ -171,7 +171,7 @@ scoop install iceblyte/argus
 .\start.bat build     # 发布构建：生成 target\release\argus.exe
 ```
 
-代码检查、打包安装程序与清理缓存等更多命令，请参阅[开发指南](docs/development/README.md)。
+代码检查、打包便携版（`pnpm package:portable`）与清理缓存等更多命令，请参阅[开发指南](docs/development/README.md)。
 
 ## 🤝 参与贡献
 
@@ -188,17 +188,11 @@ scoop install iceblyte/argus
 
 ## 🔐 代码签名策略（Code signing policy）
 
-免费代码签名服务由 [SignPath.io](https://about.signpath.io/) 提供，代码签名证书由 [SignPath Foundation](https://signpath.org/) 提供。
+本分支发布的便携版未进行 Windows 代码签名，请使用发布页的 `SHA256SUMS.txt` 校验下载文件，或从源码构建。上游项目的签名策略见 [Ray-lea/Argus](https://github.com/Ray-lea/Argus#code-signing-policy)。
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+应用内更新校验发布页的 SHA-256 校验和（`SHA256SUMS.txt`），不使用上游的 Minisign 发布密钥；Windows Authenticode 仅用于识别可执行文件的签名者。
 
-当前已接入测试签名，正式发布仍使用未签署 Windows Authenticode 的文件。正式签名启用后，签名范围为本仓库源码经 GitHub Actions 构建的 Argus 主程序、任务管理器辅助程序、卸载程序与安装程序；随附的第三方程序保留其原有签名。
-
-- **代码提交与审查（Committers and reviewers）**：[@Ray-lea](https://github.com/Ray-lea)，负责维护代码及审查外部贡献。
-- **签名审批（Approvers）**：[@Ray-lea](https://github.com/Ray-lea)，负责人工批准每个正式签名请求。
 - **隐私策略（Privacy policy）**：[简体中文](PRIVACY.md#简体中文) · [English](PRIVACY.md#english)。说明默认开启的更新检查、代理回退、按需下载 PawnIO、主动反馈及第三方服务的数据处理。
-
-应用内更新使用独立的 Minisign 发布密钥校验安装包与版本号；Windows Authenticode 用于验证可执行文件的签名者。
 
 ## 🙏 致谢
 

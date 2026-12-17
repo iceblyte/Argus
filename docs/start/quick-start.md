@@ -4,14 +4,12 @@
 
 ## 1. 下载并安装
 
-安装版支持应用内更新，推荐大多数用户使用。按以下步骤安装：
+本分支以绿色便携版和 Scoop 方式分发，版本发布在 [portable-releases](https://github.com/iceblyte/portable-releases)。按以下步骤开始使用：
 
-1. 打开[官网下载页](https://argustask.com/download/)，下载与电脑架构对应的安装程序：x64 电脑选 `Argus_<版本>_x64-setup.exe`，ARM64 电脑选 `Argus_<版本>_arm64-setup.exe`。
-2. 运行安装程序，在 Windows 的管理员授权提示中允许。
-3. 在安装页单击**立即安装**。
-4. 安装完成后，单击**启动 Argus**。
+1. 从[发布页面](https://github.com/iceblyte/portable-releases/releases)下载 `argus-v<版本>-windows-x64.zip`，或使用 Scoop 安装 `iceblyte/argus`。
+2. 解压到任意文件夹，运行其中的 `argus.exe`；数据保存在程序旁的 `data` 文件夹。Scoop 版的数据保存在 `persist\argus\data`。
 
-不安装也能使用：免安装版是单个程序文件，两种版本的区别见[安装与更新](install.md#选择版本)。
+两种分发方式的区别与校验方法见[安装与更新](install.md#选择版本)。
 
 ## 2. 完成首次启动的引导
 
@@ -26,7 +24,7 @@
 7. 是否用 Argus 替换系统任务管理器。
 8. 常用操作的提示。
 
-每一步的修改立即保存。任何一步都可以单击**跳过**或按 Esc 结束引导，之后可在**关于**页重新打开。
+每一步的修改立即保存。任何一步都可以单击**跳过**或按 Esc 结束引导，之后可在**关于**页重新打开。便携模式下不显示管理员运行、特权服务、内核传感器与替换任务管理器的引导步骤；手动开启时应用会提示这些功能会在程序目录外留下持久痕迹。
 
 > [!TIP]
 > 暂时不确定是否需要特权服务、内核传感器或替换任务管理器时，可先跳过，之后在**设置**中开启。
@@ -106,7 +104,7 @@ CPU 温度取自处理器的内部传感器，需要开启**设置 → 权限 �
 <details>
 <summary>设置与历史记录保存在哪里？</summary>
 
-设置保存在 `%APPDATA%\dev.argus.taskmanager`，历史记录与诊断日志保存在 `%LOCALAPPDATA%\dev.argus.taskmanager`。安装版与免安装版共用这些数据，换用另一种版本后无需重新配置。
+绿色便携版的设置、历史记录与诊断日志保存在 `<程序目录>\data`，Scoop 版保存在 `%USERPROFILE%\scoop\persist\argus\data`。完整说明见[安装与更新](install.md#数据的位置)。
 
 </details>
 

@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> Этот форк [Ray-lea/Argus](https://github.com/Ray-lea/Argus) распространяет только портативную сборку Windows x64 и Scoop. Загрузка, Scoop, пути данных, обновления и подпись описаны в [简体中文](../README.md) / [English](README.en.md); остальные разделы ниже описывают оригинальный Argus.
+<!-- fork:end -->
+
 <a href="https://argustask.com/ru/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/ru-dark.svg"><img src="../docs/images/website/ru-light.svg" alt="Сайт и демо"></picture></a>
 
 [![Последняя версия](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D1%8F%D1%8F+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
@@ -133,9 +138,17 @@ Argus обращается к нативным API Windows напрямую из
 
 ## 📦 Загрузка
 
-Последняя версия доступна в [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) или на [официальной странице загрузки](https://argustask.com/ru/download/).
+Эта ветка — форк [Ray-lea/Argus](https://github.com/Ray-lea/Argus), который распространяет портативную сборку и Scoop через [portable-releases](https://github.com/iceblyte/portable-releases). Версия 0.8.0 доступна на [странице выпуска](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0) и в [сведениях о происхождении](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md).
 
-Различия между установленной и портативной версиями, проверка загрузок и обновление описаны на странице [Установка и обновление](../docs-en/start/install.md) на английском.
+- **Портативная версия**: распакуйте `argus-v<version>-windows-x64.zip` и запустите; данные хранятся в папке `data` рядом с программой, а встроенные обновления проверяют `SHA256SUMS.txt`.
+- **Scoop**:
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+В `SHA256SUMS.txt` указаны SHA-256 архива и соответствующего архива исходников `argus-v<version>-source.zip`. См. [Installation and updates](../docs-en/start/install.md) (на английском) о путях данных, автозапуске, обновлениях, предупреждениях о правах и удалении.
 
 <a id="system-requirements"></a>
 

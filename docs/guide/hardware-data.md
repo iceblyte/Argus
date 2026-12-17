@@ -230,7 +230,7 @@ NVML、ADL2 与 IGCL 均从 System32 加载厂商库，按 PCI 总线、设备�
 
 ## 系统兼容范围
 
-安装版与免安装版支持 Windows 10 22H2（内部版本 19045）及以上的 x64 与 ARM64 系统，包括 Windows 11，需要支持 DirectX 11 的图形设备与驱动。完整功能验证以 Windows 10 22H2 为最低基线；CPU 采集专项验证还覆盖 Windows 10 LTSC 2019（17763）和 21H2。
+Argus 支持 Windows 10 22H2（内部版本 19045）及以上的 x64 与 ARM64 系统，包括 Windows 11，需要支持 DirectX 11 的图形设备与驱动；本分支发布的便携版为 Windows x64 构建。完整功能验证以 Windows 10 22H2 为最低基线；CPU 采集专项验证还覆盖 Windows 10 LTSC 2019（17763）和 21H2。
 
 CPU 占用统计已验证的 x64 系统包括 Windows 10 LTSC 2019（17763）、21H2、22H2，以及 Windows 11 21H2、22H2、23H2、24H2、25H2 和 26H2。整体、各逻辑处理器和进程占用均可在标准权限下采集。
 

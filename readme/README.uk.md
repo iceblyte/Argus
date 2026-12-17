@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> Цей форк [Ray-lea/Argus](https://github.com/Ray-lea/Argus) поширює лише портативну збірку Windows x64 і Scoop. Завантаження, Scoop, розташування даних, оновлення та підписування описано в [简体中文](../README.md) / [English](README.en.md); решта розділів нижче описує оригінальний Argus.
+<!-- fork:end -->
+
 <a href="https://argustask.com/uk/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/uk-dark.svg"><img src="../docs/images/website/uk-light.svg" alt="Офіційний сайт та інтерактивна демонстрація"></picture></a>
 
 На [офіційному сайті](https://argustask.com/uk/) можна випробувати інтерактивний інтерфейс і ознайомитися з функціями без завантаження та встановлення програми. Сайт містить інтерактивну демонстрацію та відомості про можливості програми.
@@ -126,15 +131,17 @@ Argus безпосередньо звертається до нативних AP
 
 ## 📦 Завантаження
 
-Завантаж останню стабільну версію та контрольні суми SHA-256 на [офіційній сторінці завантаження](https://argustask.com/uk/download/). Усі випуски доступні в [GitHub Releases](https://github.com/Ray-lea/Argus/releases).
+Ця гілка — форк [Ray-lea/Argus](https://github.com/Ray-lea/Argus), який поширює портативну збірку та Scoop через [portable-releases](https://github.com/iceblyte/portable-releases). Версія 0.8.0 доступна на [сторінці випуску](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0) та у [відомостях про походження](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md).
 
-| Файл | Опис |
-| --- | --- |
-| `Argus_<version>_x64-setup.exe` / `Argus_<version>_arm64-setup.exe` | **Версія зі встановленням (рекомендовано).** Встановлюється для всіх користувачів до `Program Files`; встановлення й оновлення потребують дозволу адміністратора. Підтримує оновлення безпосередньо з програми. |
-| `Argus_<version>_x64.exe` / `Argus_<version>_arm64.exe` | **Портативна версія.** Запускається як окремий виконуваний файл, використовує спільні налаштування та історію з установленою версією; автоматичне оновлення не підтримується. |
-| `SHA256SUMS.txt` | Контрольні суми SHA-256 перелічених файлів випуску. |
+- **Портативна версія**: розпакуйте `argus-v<version>-windows-x64.zip` і запустіть; дані зберігаються в папці `data` поруч із програмою, а вбудовані оновлення перевіряють `SHA256SUMS.txt`.
+- **Scoop**:
 
-[Політика підписування коду](#code-signing-policy) · [Політика конфіденційності](../PRIVACY.md#english) (англійською)
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+`SHA256SUMS.txt` містить SHA-256 архіву та відповідного архіву вихідного коду `argus-v<version>-source.zip`. Див. [Installation and updates](../docs-en/start/install.md) (англійською) щодо шляхів даних, автозапуску, оновлень, попереджень про права та видалення.
 
 ## 💻 Системні вимоги
 

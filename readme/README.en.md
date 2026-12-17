@@ -27,9 +27,9 @@
 
 <a href="https://argustask.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/en-dark.svg"><img src="../docs/images/website/en-light.svg" alt="Website &amp; Live Demo"></picture></a>
 
-[![Latest release](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=release&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![Downloads](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=downloads&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#-system-requirements)
+[![Fork portable](https://img.shields.io/badge/portable-0.8.0-2f80ed)](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0)
+[![Release assets](https://img.shields.io/badge/release%20assets-portable--releases-2ea44f)](https://github.com/iceblyte/portable-releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20(x64)-0078D4)](#-system-requirements)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](../LICENSE)
 
 <a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
@@ -93,7 +93,7 @@ Times are medians on an idle PC, from the mouse click (for a cold start, from la
 <td width="50%" valign="top"><b>Look and languages</b><br>Mica backdrop, following the system accent color and light or dark theme; 11 interface languages</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>In-app updates</b><br>Stable and Beta channels, background downloads, and release notes in the app</td>
+<td width="50%" valign="top"><b>In-app updates</b><br>Portable copies download in the background, verify SHA-256 and replace on restart; Scoop copies point to <code>scoop update</code></td>
 <td width="50%" valign="top"><b>Permissions and privacy</b><br>Every process is visible to a standard user; the privileged service and administrator startup are optional. No usage telemetry or automatic crash reporting (<a href="../PRIVACY.md#english">privacy policy</a>)</td>
 </tr>
 </table>
@@ -125,13 +125,22 @@ AI clients can only read data: they cannot end processes or change settings, and
 
 ## 📦 Download
 
-Get the latest release from [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) or the [official download page](https://argustask.com/en/download/).
+This branch is a fork of [Ray-lea/Argus](https://github.com/Ray-lea/Argus) that distributes a green portable build and Scoop through [portable-releases](https://github.com/iceblyte/portable-releases). See the [release page](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0) for version 0.8.0 and the [provenance](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md).
 
-See [Installation and updates](../docs-en/start/install.md) for the differences between the installed and portable versions, verifying downloads, and updating.
+- **Green portable**: unzip `argus-v<version>-windows-x64.zip` and run; data stays in the `data` folder beside the program, and in-app updates verify `SHA256SUMS.txt`.
+- **Scoop**:
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+<a id="portable-version-notice"></a>
+`SHA256SUMS.txt` lists the SHA-256 checksums of the archive and of the corresponding source archive `argus-v<version>-source.zip`. See [Installation and updates](../docs-en/start/install.md) for data locations, start at sign-in shortcuts, updating, permission warnings and uninstalling.
 
 ## 💻 System requirements
 
-- **Operating system**: Windows 10 version 22H2 (build 19045) or later, including Windows 11 (x64 and ARM64)
+- **Operating system**: Windows 10 version 22H2 (build 19045) or later, including Windows 11; this fork publishes Windows x64 portable builds only (the source supports x64 and ARM64)
 - **Graphics**: a graphics device and driver supporting DirectX 11
 
 See [compatibility](../docs-en/guide/hardware-data.md#system-compatibility) for tested Windows versions, feature differences, and permission requirements.
@@ -152,7 +161,7 @@ The full shortcut list is available in Settings → Keyboard shortcuts → View 
 
 ## 📚 Documentation
 
-Official documentation is available in English (`docs-en/`) and Chinese (`docs/`); [online documentation](https://argustask.com/en/docs/) (both stable and development editions) is also available.
+This fork's portable and Scoop differences are documented in this repository; the upstream project's [online documentation](https://argustask.com/en/docs/) (both stable and development editions) is also available for reference.
 
 | Document | Overview |
 | --- | --- |
@@ -185,7 +194,7 @@ Run the following commands in PowerShell from the repository root:
 .\start.bat build     # release build: outputs target\release\argus.exe
 ```
 
-For code checks, packaging the installer, and cleaning caches, see the [development guide](../docs-en/development/README.md).
+For code checks, packaging the portable build (`pnpm package:portable`), and cleaning caches, see the [development guide](../docs-en/development/README.md).
 
 ## 🤝 Contributing
 
@@ -202,15 +211,11 @@ See the [changelog](../changelog/en-US.md) for released changes and the [roadmap
 
 ## 🔐 Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Portable builds published by this fork are not code-signed for Windows. Verify downloads against `SHA256SUMS.txt` from the release or build from source. The upstream project describes its own signing policy in [Ray-lea/Argus](https://github.com/Ray-lea/Argus#code-signing-policy).
 
-Test signing is integrated; official releases currently ship without Windows Authenticode signatures. Once production signing is enabled, it will cover the Argus application, Task Manager helpers, uninstaller, and installer built from this repository's source by GitHub Actions. Bundled third-party programs retain their original signatures.
+In-app updates verify the published SHA-256 checksum from `SHA256SUMS.txt` instead of using the upstream Minisign release key; Windows Authenticode only identifies the signer of an executable.
 
-- **Committers and reviewers**: [@Ray-lea](https://github.com/Ray-lea), responsible for maintaining the code and reviewing external contributions.
-- **Approvers**: [@Ray-lea](https://github.com/Ray-lea), responsible for manually approving each production signing request.
 - **Privacy policy**: [English](../PRIVACY.md#english) · [简体中文](../PRIVACY.md#简体中文). Covers update checks enabled by default, proxy fallback, on-demand PawnIO downloads, voluntary feedback, and third-party data handling.
-
-In-app updates use a separate Minisign release key to verify installers and version numbers; Windows Authenticode identifies the signer of an executable.
 
 ## 🙏 Acknowledgements
 

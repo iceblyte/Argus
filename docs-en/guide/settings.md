@@ -23,4 +23,4 @@ The **Allow AI client access** toggle under **AI access** is off by default. Whe
 
 ## Updates
 
-Argus checks for new releases from GitHub Releases and can download packages directly, through the official mirror, or via an acceleration proxy, installing only packages whose signature and version verification succeed. For automatic checks, notifications, update channels, and download routes, see [Updates](settings/updates.md); for proxy privacy notes and signature verification, see [Acceleration proxies and signature verification](settings/updates.md#proxies-and-signature-verification).
+Argus checks for new releases from `iceblyte/portable-releases` and can download the portable archive directly or via an acceleration proxy, installing only versions newer than the current one whose SHA-256 matches `SHA256SUMS.txt`. For automatic checks, notifications, update channels, and download routes, see [Updates](settings/updates.md); for proxy privacy notes and verification, see [Acceleration proxies and signature verification](settings/updates.md#proxies-and-signature-verification).

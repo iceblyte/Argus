@@ -25,6 +25,11 @@
 </p>
 <!-- languages:end -->
 
+<!-- fork:start -->
+> [!NOTE]
+> Bu depo [Ray-lea/Argus](https://github.com/Ray-lea/Argus) projesinin bir fork'udur ve yalnızca Windows x64 taşınabilir sürümü ile Scoop dağıtır. İndirme, Scoop, veri yolları, güncellemeler ve imzalama için [简体中文](../README.md) / [English](README.en.md) sayfalarına bakın; aşağıdaki diğer bölümler orijinal Argus'u anlatır.
+<!-- fork:end -->
+
 <a href="https://argustask.com/tr/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/tr-dark.svg"><img src="../docs/images/website/tr-light.svg" alt="Web sitesi ve canlı demo"></picture></a>
 
 [Resmî web sitesinde](https://argustask.com/tr/) tam etkileşimli arayüzü ve rehberli turu kurulum gerekmeden doğrudan tarayıcınızda deneyin
@@ -128,15 +133,17 @@ Yapay zekâ istemcileri yalnızca veri okuyabilir: işlemleri sonlandıramaz vey
 
 ## 📦 İndir
 
-En son kararlı sürümü ve SHA-256 sağlama toplamlarını [resmî indirme sayfasından](https://argustask.com/tr/download/) edinin. Tüm sürümler [GitHub Releases](https://github.com/Ray-lea/Argus/releases) üzerinde mevcuttur.
+Bu dal, [Ray-lea/Argus](https://github.com/Ray-lea/Argus) projesinin bir fork'udur ve taşınabilir sürüm ile Scoop'u [portable-releases](https://github.com/iceblyte/portable-releases) üzerinden dağıtır. 0.8.0 sürümü için [sürüm sayfasına](https://github.com/iceblyte/portable-releases/releases/tag/argus-v0.8.0) ve [köken bilgisine](https://github.com/iceblyte/portable-releases/blob/main/apps/argus/PROVENANCE.md) bakın.
 
-| Dosya | Açıklama |
-| --- | --- |
-| `Argus_<version>_x64-setup.exe` / `Argus_<version>_arm64-setup.exe` | **Yükleyici (önerilen).** Tüm kullanıcılar için `Program Files` içine kurar; kurulum ve güncelleme yönetici izni gerektirir. Uygulama içi güncellemeleri destekler. |
-| `Argus_<version>_x64.exe` / `Argus_<version>_arm64.exe` | **Taşınabilir sürüm.** Doğrudan bağımsız bir yürütülebilir dosya olarak çalışır ve yüklü sürümle ayarları ve geçmişi paylaşır; otomatik güncellemeleri desteklemez. |
-| `SHA256SUMS.txt` | Yukarıdaki sürüm dosyalarının SHA-256 sağlama toplamları. |
+- **Taşınabilir sürüm**: `argus-v<version>-windows-x64.zip` dosyasını açıp çalıştırın; veriler programın yanındaki `data` klasöründe kalır ve uygulama içi güncellemeler `SHA256SUMS.txt` dosyasını doğrular.
+- **Scoop**:
 
-[Kod imzalama politikası](#code-signing-policy) · [Gizlilik politikası](../PRIVACY.md#english) (İngilizce)
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+`SHA256SUMS.txt`, arşivin ve ilgili kaynak arşivi `argus-v<version>-source.zip` dosyasının SHA-256 özetlerini listeler. Veri yolları, oturum açmada başlatma, güncellemeler, izin uyarıları ve kaldırma için [Installation and updates](../docs-en/start/install.md) (İngilizce) sayfasına bakın.
 
 ## 💻 Sistem gereksinimleri
 
