@@ -13,84 +13,71 @@ Argus 对系统与硬件的要求如下：
 
 ## 选择版本
 
-每个版本提供安装版与免安装版，各有 x64 与 ARM64 两种架构：
+本分支提供便携版压缩包，以及同一压缩包对应的 Scoop 安装方式（当前仅支持 Windows x64）：
 
 | 版本 | 文件 | 特点 |
 | --- | --- | --- |
-| 安装版（推荐） | `Argus_<版本>_x64-setup.exe`、`Argus_<版本>_arm64-setup.exe` | 为所有用户安装到 Program Files，支持应用内更新 |
-| 免安装版 | `Argus_<版本>_x64.exe`、`Argus_<版本>_arm64.exe` | 单个程序文件，直接运行 |
+| 绿色便携版 | `argus-v<版本>-windows-x64.zip` | 解压即用，数据保存在程序旁的 `data` 文件夹，应用内从 `portable-releases` 更新 |
+| Scoop 版 | 同一压缩包 | 数据保存在 Scoop `persist\argus\data`，开始菜单快捷方式由 Scoop 创建，使用 `scoop update argus` 更新 |
 
-两种版本共用设置与历史数据，从免安装版改用安装版后无需重新配置。与安装版相比，免安装版缺少以下功能：
-
-- 应用内更新
-- 开始菜单快捷方式与卸载入口
-- 特权服务与任务管理器替换随版本自动更新
+绿色便携版不会在程序目录外写入设置、历史或日志；Delete 程序目录即卸载。特权服务、管理员运行、系统任务管理器替换与内核传感器在便携模式下默认关闭且不主动引导：手动启用会在程序目录外留下持久痕迹，删除便携目录不会清除，应用会在启用前弹出确认提示。开机自启使用当前账户 Startup 文件夹中的 `Argus.lnk`，不写注册表。
 
 > [!WARNING]
-> 免安装版放在标准用户可写的文件夹中时，安装特权服务存在被替换提权的风险。需要特权服务时使用安装版，原因见[免安装版的风险](../guide/settings/permissions.md#免安装版的风险)。
+> 绿色便携版放在标准用户可写的文件夹中时，启用特权服务或管理员运行仍存在被替换提权的风险，原因见[免安装版的风险](../guide/settings/permissions.md#免安装版的风险)。
 
 ## 下载与校验
 
-最新稳定版在[官网下载页](https://argustask.com/download/)下载，全部版本在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases) 下载。每个版本附带 `SHA256SUMS.txt`，列出各发布文件的 SHA-256 校验值。
+版本发布在 [portable-releases](https://github.com/iceblyte/portable-releases)。每个版本附带 `SHA256SUMS.txt`，列出压缩包与对应源码归档的 SHA-256 校验值。
 
-按下载的是 x64 还是 ARM64 安装程序，在 PowerShell 中运行对应的命令计算 SHA-256，再与 `SHA256SUMS.txt` 中的值比较：
+在 PowerShell 中运行命令计算 SHA-256，再与 `SHA256SUMS.txt` 中的值比较：
 
-```powershell tab="x64"
-Get-FileHash .\Argus_<版本>_x64-setup.exe -Algorithm SHA256
-```
-
-```powershell tab="ARM64"
-Get-FileHash .\Argus_<版本>_arm64-setup.exe -Algorithm SHA256
+```powershell
+Get-FileHash .\argus-v<版本>-windows-x64.zip -Algorithm SHA256
 ```
 
 ## 安装
 
-安装与升级需要管理员授权。按以下步骤安装：
+绿色便携版直接解压到任意文件夹，运行其中的 `argus.exe`。压缩包包含单一顶层文件夹 `argus-v<版本>-windows-x64`，以及 `portable` 标记、`LICENSE` 与 `THIRD-PARTY-NOTICES.txt`。
 
-1. 运行安装程序，在 Windows 的管理员授权提示中允许。
-2. 在安装页确认安装位置，单击**立即安装**。
-3. 安装完成后，单击**启动 Argus**，或稍后从开始菜单打开。
+Scoop 安装：
 
-已安装旧版本时，安装页显示将从哪个版本升级到哪个版本，按钮为**立即升级**，覆盖安装而不先卸载。已安装更新的版本时无法直接安装较旧的版本，需要先卸载。
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
 
-新安装时，若所选位置不在本机固定磁盘上，或所在文件夹的权限不安全，安装程序会说明原因，并提供仍然安装或更改位置两种选择。判定规则见[安装位置的权限](../development/release.md#安装位置的权限)。
+Scoop 会把当前版本链接到 `current`，并在 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Scoop Apps\` 创建 `Argus.lnk`。
 
 ## 更新
 
-安装版通过应用内更新升级到新版本：
+便携版通过应用内更新升级到新版本：
 
 - 自动检查在启动约 1 分钟后进行一次，此后每天一次，也可在**设置 → 更新**中手动检查。
-- 更新通道分为稳定版与测试版。下载线路为**自动**时，依次尝试 GitHub、Argus 官方镜像与加速代理。
-- 安装包与更新内容都经过签名校验，校验不通过的安装包不会安装。
+- 从 `iceblyte/portable-releases` 的 `argus-v<版本>` 发布获取 `argus-v<版本>-windows-x64.zip` 与 `SHA256SUMS.txt`，校验 SHA-256 后下载到 `data\updates`。
+- 单击**重启并更新**后 Argus 退出，替换程序文件并重新启动，`data`、设置与历史记录保留。
+
+Scoop 安装由 Scoop 管理：应用内检查到新版本时只提示并展示 `scoop update argus`，不会自行下载或替换文件。
 
 更新的设置与下载线路见[更新](../guide/settings/updates.md)，从 0.x 版本升级时的数据处理见[旧版升级与数据](../guide/settings/updates.md#旧版升级与数据)。
 
-免安装版不能应用内更新，需要从官网或 GitHub 下载新版本，替换原来的程序文件。
-
 ## 卸载
 
-安装版通过 Windows 的应用列表卸载。卸载程序的确认页可以选择同时删除应用数据。
+绿色便携版删除整个程序文件夹即可。若曾在设置中开启**登录 Windows 时启动**，同时删除 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\Argus.lnk`（手动启用过系统功能时还会留下下文所述的程序目录外数据）。
 
-> [!CAUTION]
-> 删除应用数据后无法恢复。需要保留历史记录时，先备份历史文件夹。
+Scoop 卸载：
 
-按以下步骤卸载：
+```powershell
+scoop uninstall iceblyte/argus
+```
 
-1. 在 Windows 11 的**设置 → 应用 → 已安装的应用**中，或 Windows 10 的**设置 → 应用 → 应用和功能**中，找到 Argus 并卸载。
-2. 在卸载程序的确认页选择是否同时删除应用数据，然后确认卸载。
-
-安装了特权服务时，卸载程序还会询问是否一并卸载特权服务；一并卸载时，先恢复系统任务管理器。
-
-免安装版没有卸载入口，删除程序文件即可。设置与历史数据仍保留在下文所列的位置，可手动删除。
+卸载时会删除 `Scoop Apps\Argus.lnk` 与 Startup 中的 `Argus.lnk`，并可一并删除 `%USERPROFILE%\scoop\persist\argus\data`。
 
 ## 数据的位置
 
-安装版与免安装版的数据保存在同一组文件夹中：
-
-| 内容 | 位置 |
-| --- | --- |
-| 设置与界面偏好 | `%APPDATA%\dev.argus.taskmanager` |
-| 历史记录 | `%LOCALAPPDATA%\dev.argus.taskmanager\history`，可在设置中更改 |
-| 诊断日志 | `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` |
+| 内容 | 绿色便携版 | Scoop 版 |
+| --- | --- | --- |
+| 设置与界面偏好 | `<程序目录>\data` | `%USERPROFILE%\scoop\persist\argus\data` |
+| 历史记录 | `<程序目录>\data\history`，可在设置中更改 | `%USERPROFILE%\scoop\persist\argus\data\history` |
+| 诊断日志 | `<程序目录>\data\logs\diagnostics` | `%USERPROFILE%\scoop\persist\argus\data\logs\diagnostics` |
 
 诊断日志可在**关于**页打开所在的文件夹，报告问题时附上相关的日志。

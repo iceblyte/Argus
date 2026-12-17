@@ -391,7 +391,7 @@ v0.5.0 及更早版本写下的完整文件在下次保存时精简；新版本�
 
 ## 数据目录与标识
 
-配置目录保存 `settings.json` 与 `preferences.json`，本地数据目录保存更新文件、诊断日志和磁盘详情的读取标记。
+绿色便携版和 Scoop 版在 `argus.exe` 旁带有 `portable` 标记文件，所有配置与本地数据统一放在 `<程序目录>\data`（Scoop 通过 `persist: data` 将该目录接到 `persist\argus\data`）。`settings.json`、`preferences.json`、历史记录、诊断日志、磁盘读取标记与更新文件都在该目录内，不写用户的 AppData 目录。未带标记的安装版/开发构建继续使用 `%APPDATA%\<标识>` 与 `%LOCALAPPDATA%\<标识>`。
 
 发布版标识来自 `resources/app.json`。开发版追加 `.devbuild` 与稳定的工作区指纹，不同工作区独立保存设置与单实例锁；测试也可显式指定独立标识。
 
@@ -600,11 +600,11 @@ v0.5.0 及更早版本写下的完整文件在下次保存时精简；新版本�
 
 ## 更新
 
-更新器负责下载、取消和安装前复验。客户端用 `resources/app.json` 中的公钥验证安装包与更新说明的签名，并核对签名绑定的版本。
+便携版更新器读取 `iceblyte/portable-releases` 的 release Atom feed，下载 `argus-v<版本>-windows-x64.zip` 与 `SHA256SUMS.txt`。核对 SHA-256 后，压缩包缓存到数据目录的 `updates` 子文件夹。
 
-安装程序退出运行中的界面副本，更新已有管理员启动记录并刷新特权服务。通过管理员启动或任务管理器替换运行的安装版仍可应用内更新，免安装版提供下载入口。
+安装时把压缩包解压到 `updates\staging`，启动新可执行文件的 `--argus-apply-update` 模式。辅助进程等待旧进程退出后替换程序文件、保留 `data` 并重新启动。Scoop 安装识别到 `apps\argus\current` 或 `persist` 联接后只展示 `scoop update argus` 提示。
 
-`--argus-updater-check` 在启动界面前返回安装类型，供打包流程检查。
+`--argus-updater-check` 在启动界面前返回安装类型（0 为安装版，1 为便携版），供打包流程检查。
 
 ## 新版本通知
 

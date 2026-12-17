@@ -102,9 +102,18 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 
 ## 📦 下载
 
-可在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 或[官网下载页](https://argustask.com/download/)获取最新版本。
+本分支以绿色便携版和 Scoop 方式分发，发布在 [portable-releases](https://github.com/iceblyte/portable-releases)。
 
-安装版与免安装版的区别、下载校验与更新方法见[安装与更新](docs/start/install.md)。
+- 绿色便携版：解压 `argus-v<版本>-windows-x64.zip` 即用，数据保存在程序旁的 `data` 文件夹；
+- Scoop：
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/argus
+```
+
+<a id="便携版说明"></a>
+数据位置、开机自启快捷方式、更新方式与卸载说明见[安装与更新](docs/start/install.md)。
 
 ## 💻 系统要求
 
